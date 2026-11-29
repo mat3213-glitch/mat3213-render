@@ -3,50 +3,50 @@
     {
       "name": "scout_neutral_mid_muted",
       "keep": true,
-      "score": 7.7,
-      "votes": "3/3",
+      "score": 8.0,
+      "votes": "2/2",
       "status": "принят",
-      "reason": "Хороший нейтральный холодный тон, глубокая атмосфера."
+      "reason": "Хорошая глубина и холодный тон, но немного тёплый."
     },
     {
       "name": "scout_neutral_night_muted",
       "keep": true,
-      "score": 8.3,
-      "votes": "3/3",
+      "score": 8.5,
+      "votes": "2/2",
       "status": "принят",
-      "reason": "Близко к deep teal, отличная глубина теней."
+      "reason": "Удачный сине-зелёный сдвиг, глубина и холодный тон."
     },
     {
       "name": "scout_neutral_bright_muted",
       "keep": true,
-      "score": 6.0,
-      "votes": "2/3",
+      "score": 7.0,
+      "votes": "2/2",
       "status": "принят",
-      "reason": "Слишком светло, но попадает в холодную гамму."
+      "reason": "Холодный тон и глубина, но немного яркий."
     },
     {
       "name": "scout_neutral_night_soft",
       "keep": true,
-      "score": 7.7,
-      "votes": "3/3",
+      "score": 7.5,
+      "votes": "2/2",
       "status": "принят",
-      "reason": "Чистый холодный свет, идеальный нуарный вайб."
+      "reason": "Хорошая глубина и холодный тон, но немного тёплый."
     },
     {
       "name": "scout_neutral_night_soft_2",
       "keep": true,
       "score": 8.0,
-      "votes": "3/3",
+      "votes": "2/2",
       "status": "принят",
-      "reason": "Глубокий холодный тон, соответствует эстетике."
+      "reason": "Удачный сине-зелёный сдвиг, глубина и холодный тон."
     },
     {
       "name": "scout_green_mid_soft",
-      "keep": false,
-      "score": 3.0,
-      "votes": "0/3",
-      "status": "отклонён",
-      "reason": "Грязный желто-зеленый каст, уходит в болото."
+      "keep": true,
+      "score": 6.0,
+      "votes": "2/2",
+      "status": "принят",
+      "reason": "Холодный тон, но немного тёплый и не очень глубокий."
     }
   ],
   "recommend_merge": [
@@ -54,9 +54,10 @@
     "scout_neutral_night_muted",
     "scout_neutral_bright_muted",
     "scout_neutral_night_soft",
-    "scout_neutral_night_soft_2"
+    "scout_neutral_night_soft_2",
+    "scout_green_mid_soft"
   ],
   "disputed": [],
-  "_generated": "2026-11-28",
-  "_judge": "gh-vision-ensemble(3/5)"
+  "_generated": "2026-11-29",
+  "_judge": "gh-vision-ensemble(2/5)"
 }
