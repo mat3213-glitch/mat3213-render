@@ -43,14 +43,16 @@
     {
       "name": "scout_green_mid_soft",
       "keep": false,
-      "score": 0.0,
-      "votes": "0/2",
-      "status": "отклонён",
-      "reason": "Слишком тёплый, не наш цвет"
+      "score": 9.0,
+      "votes": "1/2",
+      "status": "спорный",
+      "reason": "Близок к deep teal, но с некоторой грязнотой"
     }
   ],
   "recommend_merge": [],
-  "disputed": [],
-  "_generated": "2026-12-02",
+  "disputed": [
+    "scout_green_mid_soft"
+  ],
+  "_generated": "2026-12-03",
   "_judge": "gh-vision-ensemble(2/5)"
 }
