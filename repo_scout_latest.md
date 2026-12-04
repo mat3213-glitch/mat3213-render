@@ -1,11 +1,74 @@
-# Repo Scout — 2026-12-03T12:18:33.674859
-Всего в шортлисте: 1
-- **sirlifehacker/open-story** ⭐22 [craft]
-  - https://github.com/sirlifehacker/open-story
+# Repo Scout — 2026-12-04T18:46:04.565963
+Всего в шортлисте: 8
+- **apdesch/remove-silence** ⭐0 [video]
+  - https://github.com/apdesch/remove-silence
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `timeline_review` (priority 9): Компактное timeline/transcript-представление для дешёвого ревью режиссуры без передачи видео целиком в LLM.
+  - 🔎 evidence: query matched: video timeline waveform
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — WhisperX и EDL уже есть; ценен только компактный review surface
+  - 💡 Локальное приложение для поиска и удаления пауз в аудио и видео с покадровым таймлайном. Закрывает потребность в компактном интерфейсе для ревью режиссуры без отправки тяжелых файлов в LLM. Интеграция оправдана низким порогом входа, несмотря на наличие WhisperX, ради удобного слоя ручной правки.
+  - 📄 Remove Silence is a local, offline app that finds and removes pauses in audio and video. Review and fine-tune cuts on a frame-accurate timeline, then export edi
+- **jethac/open-cinema-skills** ⭐0 [craft]
+  - https://github.com/jethac/open-cinema-skills
   - ⚠️ fallback: query-grounded
   - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
   - 🔎 evidence: query matched: cinematography prompt
   - 🧩 integration cost: low
   - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Репозиторий содержит инструменты для визуализации кинокадров и копирования промптов прямо из браузера. Он закрывает нехватку проверяемых операторских словарей для управления i2v-генераторами. Интеграция избыточна, так как базовые prompt-схемы уже написаны, а риск дублирования высокий.
-  - 📄 A film set in a browser tab: block a shot from above, step in, look through the lens, copy the prompt.
+  - 💡 Предоставляет вендор-независимые агентские навыки для кинорежиссуры, операторской работы и промптинга. Закрывает нехватку проверяемых операторских словарей для облачных генераторов видео. Интеграция имеет смысл только для заимствования новых устойчивых формулировок, так как базовые словари уже реализованы.
+  - 📄 Vendor-neutral MIT Agent Skills for cinema direction, camera craft, character continuity, MiniMax H3 prompting, and multi-minute simulated-gameplay trailer asse
+- **mrchhan/ShadowLyrics** ⭐0 [source]
+  - https://github.com/mrchhan/ShadowLyrics
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `stock_source_adapters` (priority 7): Надёжные headless-адаптеры легального stock-видео с лицензией, retry и метаданными происхождения.
+  - 🔎 evidence: query matched: stock video api
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — Coverr/Pexels/Wikimedia уже работают; ценен только новый источник или provenance
+  - 💡 Инструмент создания клипов с синхронизированными текстами и визуальными эффектами. Закрывает потребность в надежных headless-адаптерах для легальных стоковых видео с метаданными. Интеграция целесообразна только при появлении уникальных источников, учитывая уже работающие интеграции.
+  - 📄 Cinematic lyric video maker: synced lyrics, AI/stock visuals and animated text in Urdu, English, Hindi, Bengali and Arabic, with a two-language mode. Desktop or
+- **techdw1991/red-giant-pluraleyes-5** ⭐0 [video]
+  - https://github.com/techdw1991/red-giant-pluraleyes-5
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `timeline_review` (priority 9): Компактное timeline/transcript-представление для дешёвого ревью режиссуры без передачи видео целиком в LLM.
+  - 🔎 evidence: query matched: video timeline waveform
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — WhisperX и EDL уже есть; ценен только компактный review surface
+  - 💡 Инструмент автоматической синхронизации аудио и видео с выгрузкой таймлайна и сравнением волновых форм. Предоставляет удобный визуальный интерфейс для проверки правок без нагрузки на слабый локальный ПК. Интеграция частично дублирует существующие решения на WhisperX, но полезна для контроля монтажа.
+  - 📄 Red Giant Pluraleyes 5: automatic audio-video sync tool for Windows 10/11, with multi-camera audio alignment, timeline sync export, drift correction and wavefor
+- **INNOV8TED/a-cam** ⭐0 [craft]
+  - https://github.com/INNOV8TED/a-cam
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
+  - 🔎 evidence: query matched: cinematography prompt
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
+  - 💡 Интерфейс режиссера для генерации AI-видео, переводящий профессиональные настройки камеры в оптимизированные промпты. Закрывает нехватку четких схем управления движением камеры в облачных генераторах. Интеграция оправдана, если удастся извлечь новые валидные параметры поверх имеющихся.
+  - 📄 Director's interface for AI video generation. Professional cinematography controls — lens selection, shot angles, camera movements — translated into model-optim
+- **lukacf/my-dear-compute** ⭐0 [video]
+  - https://github.com/lukacf/my-dear-compute
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `render_reproducibility` (priority 6): Усиление воспроизводимости CPU/GitHub Actions рендера: manifests, hashes, resumable chunks и проверяемые receipts.
+  - 🔎 evidence: query matched: deterministic video render
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — chunk cache и Video Receipt частично внедрены; нужен конкретный незакрытый guardrail
+  - 💡 Создает музыкальное видео кодом, где каждый кадр привязан к времени композиции. Усиливает воспроизводимость рендеринга на GitHub Actions через манифесты и проверяемые кэши. Интеграция оправдана для повышения стабильности сборки видео на удаленных серверах.
+  - 📄 Code-rendered music video for "My Dear Compute". Every frame is a deterministic function of song time.
+- **cybertronproductions/cirex-ai-film-director** ⭐0 [craft]
+  - https://github.com/cybertronproductions/cirex-ai-film-director
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
+  - 🔎 evidence: query matched: cinematography prompt
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
+  - 💡 Набор навыков кинорежиссера для работы с промптами камер, ракурсов и света под различные видеомодели. Закрывает потребность в стандартизированных операторских словарях для облачного генеративного пайплайна. Интеграция целесообразна исключительно ради новых проверенных шаблонов промптов.
+  - 📄 Open-source AI film director skill: camera, angle, lens, light, dialogue and timeline prompts for Veo, Sora, Kling, WAN, Seedance, Runway, Hailuo. Works in Clau
+- **engali2023/CinePrompt-Studio** ⭐0 [craft]
+  - https://github.com/engali2023/CinePrompt-Studio
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
+  - 🔎 evidence: query matched: cinematography prompt
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
+  - 💡 Студия промптинга для генерации изображений, анимации и управления кинокомпозицией. Предоставляет готовые схемы описаний для точного контроля облачных нейросетей. Интеграция имеет смысл только как дополнение к уже существующему генератору текстовых сценариев.
+  - 📄 AI-powered cinematic prompt engineering studio for image generation, image animation, video production, cinematography and composition intelligence.
