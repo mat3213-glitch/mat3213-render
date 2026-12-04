@@ -3,56 +3,56 @@
     {
       "name": "scout_neutral_mid_muted",
       "keep": false,
-      "score": 0,
-      "votes": "0/2",
-      "status": "не виден на листе",
-      "reason": "тайл не отрисован?"
+      "score": 4.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "Too neutral, lacks deep teal depth"
     },
     {
       "name": "scout_neutral_night_muted",
-      "keep": false,
-      "score": 0,
-      "votes": "0/2",
-      "status": "не виден на листе",
-      "reason": "тайл не отрисован?"
+      "keep": true,
+      "score": 8.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Cool teal shadows, muted, fits noir vibe"
     },
     {
       "name": "scout_neutral_bright_muted",
       "keep": false,
-      "score": 0,
-      "votes": "0/2",
-      "status": "не виден на листе",
-      "reason": "тайл не отрисован?"
+      "score": 4.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "Too bright, loses deep teal depth"
     },
     {
       "name": "scout_neutral_night_soft",
       "keep": false,
-      "score": 0,
-      "votes": "0/2",
-      "status": "не виден на листе",
-      "reason": "тайл не отрисован?"
+      "score": 5.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "Soft shadows reduce noir contrast, teal muted"
     },
     {
       "name": "scout_neutral_night_soft_2",
       "keep": false,
-      "score": 0,
-      "votes": "0/2",
-      "status": "не виден на листе",
-      "reason": "тайл не отрисован?"
+      "score": 5.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "Soft night, insufficient contrast, teal weak"
     },
     {
       "name": "scout_green_mid_soft",
       "keep": false,
-      "score": 9.0,
-      "votes": "1/2",
-      "status": "спорный",
-      "reason": "Близок к deep teal, но с некоторой грязнотой"
+      "score": 4.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "Green cast deviates from deep teal"
     }
   ],
-  "recommend_merge": [],
-  "disputed": [
-    "scout_green_mid_soft"
+  "recommend_merge": [
+    "scout_neutral_night_muted"
   ],
-  "_generated": "2026-12-03",
-  "_judge": "gh-vision-ensemble(2/5)"
+  "disputed": [],
+  "_generated": "2026-12-04",
+  "_judge": "gh-vision-ensemble(1/5)"
 }
