@@ -55,6 +55,11 @@ def run(cmd: list[str], *, timeout: int | None = None) -> subprocess.CompletedPr
 
 
 def build_tasks(args: argparse.Namespace) -> list[dict]:
+    if getattr(args, "prompt_file", ""):
+        path = Path(args.prompt_file)
+        if not path.is_file():
+            fail(f"нет файла промпта: {path}")
+        args.prompt = path.read_text(encoding="utf-8")
     if args.combo:
         findings = ""
         if DEFAULT_FINDINGS.is_file():
@@ -138,6 +143,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Qwen4 uncensored Kaggle worker")
     ap.add_argument("--mode", choices=["chat", "web", "fetch", "repo-scout"], default="chat")
     ap.add_argument("--prompt", help="промпт для chat/web/fetch")
+    ap.add_argument("--prompt-file", help="файл с промптом (приоритетнее --prompt)")
     ap.add_argument("--url", help="URL для --mode fetch")
     ap.add_argument("--limit", type=int, default=9000, help="лимит символов страницы для fetch")
     ap.add_argument("--findings-file", help="markdown с находками repo_scout")
