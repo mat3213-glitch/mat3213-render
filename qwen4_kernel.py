@@ -7,6 +7,7 @@ The local driver `qwen4_worker.py` injects a base64 CONFIG into
 CONFIG = {"tasks": [{"mode": "chat|web|repo-scout", ...}, ...]}
 """
 import base64
+import glob
 import html
 import json
 import os
@@ -148,7 +149,17 @@ def _secret(name):
             return val
     except Exception:
         pass
-    return (CONFIG.get("keys") or {}).get(name) or os.environ.get(name, "")
+    val = (CONFIG.get("keys") or {}).get(name) or os.environ.get(name, "")
+    if val:
+        return val
+    for path in glob.glob("/kaggle/input/*/secrets.json"):
+        try:
+            data = json.loads(open(path, encoding="utf-8").read())
+            if isinstance(data, dict) and data.get(name):
+                return data[name]
+        except Exception:
+            pass
+    return ""
 
 
 def _http_json(url, data=None, headers=None, timeout=25):
@@ -234,11 +245,19 @@ def fetch_url(url, limit=6000):
 
 
 # ---------------------------------------------------------------- model + server
-def build_and_start():
+def build_once():
     os.makedirs(ROOT, exist_ok=True)
     sh("date -u; free -h; nproc; df -h /tmp /kaggle/working")
-    sh(f'curl -sL --retry 6 --retry-delay 5 -C - -o "{MODEL}" "{MODEL_URL}"',
-       timeout=2400, show=False)
+    for attempt in range(1, 5):
+        r = sh(f'curl -sL --http1.1 --retry 8 --retry-delay 5 -C - '
+               f'-o "{MODEL}" "{MODEL_URL}"', timeout=1800, show=False, check=False)
+        size = os.path.getsize(MODEL) if os.path.exists(MODEL) else 0
+        if r.returncode == 0 and size > 20_000_000_000:
+            break
+        log(f"model download attempt {attempt} failed rc={r.returncode} size={size}; retrying")
+        time.sleep(5)
+    else:
+        raise SystemExit("model download failed after retries")
     sh(f'ls -lh "{MODEL}"')
     if not os.path.isdir(LL + "/.git"):
         sh("git init -q /tmp/llama.cpp && cd /tmp/llama.cpp && "
@@ -249,35 +268,80 @@ def build_and_start():
        ">/tmp/cmake.log 2>&1 && cmake --build build -j4 --target llama-server "
        ">/tmp/build.log 2>&1", timeout=2400, show=False)
 
-    helptxt = sh(f'"{SERVER}" --help 2>&1', show=False, check=False).stdout
+
+_HELP_CACHE = {}
+
+
+def help_text():
+    if "t" not in _HELP_CACHE:
+        _HELP_CACHE["t"] = sh(f'"{SERVER}" --help 2>&1', show=False, check=False).stdout
+    return _HELP_CACHE["t"]
+
+
+def mem_available_gb():
+    try:
+        for line in open("/proc/meminfo"):
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) / 1024 / 1024
+    except Exception:
+        pass
+    return 0.0
+
+
+def start_server(extra=None, ngl=0, tag=""):
+    helptxt = help_text()
     has = lambda flag: flag in helptxt
+    extra = list(extra or [])
+    has_lm = any(a in ("--load-mode", "-lm") for a in extra)
+    has_lzm = any(a in ("--lazy-mode", "-lzm") for a in extra)
+    lm_none = any(a in ("--load-mode", "-lm") and i + 1 < len(extra)
+                  and extra[i + 1] in ("none", "mlock")
+                  for i, a in enumerate(extra))
     args = [SERVER, "-m", MODEL, "--host", "127.0.0.1", "--port", str(PORT),
-            "-ngl", "0", "--no-warmup", "--jinja", "-t", "4", "-tb", "4",
+            "-ngl", str(ngl), "--no-warmup", "--jinja", "-t", "4", "-tb", "4",
             "-b", "32", "-ub", "32", "-c", "4096", "-np", "1"]
-    if has("--load-mode"):
-        args += ["--load-mode", "mmap"]
-    if has("--lazy-mode"):
+    use_full_ram = (not has_lm) and mem_available_gb() >= 27
+    if not has_lm and has("--load-mode"):
+        args += ["--load-mode", "none" if use_full_ram else "mmap"]
+    if not has_lzm and not lm_none and not use_full_ram and has("--lazy-mode"):
         args += ["--lazy-mode", "on"]
     if has("--reasoning-budget"):
         args += ["--reasoning-budget", "0"]
     if has("--no-reasoning-preserve"):
         args += ["--no-reasoning-preserve"]
-    log("SERVER CMD: " + " ".join(args))
-    proc = subprocess.Popen(args, stdout=open(f"{ROOT}/server.log", "w"),
+    args += extra
+    log(f"SERVER CMD{tag}: " + " ".join(args))
+    proc = subprocess.Popen(args, stdout=open(f"{ROOT}/server{tag}.log", "w"),
                             stderr=subprocess.STDOUT)
-    for _ in range(240):
+    for _ in range(300):
         time.sleep(5)
         if proc.poll() is not None:
             break
         try:
             with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/health", timeout=3) as r:
                 if r.status == 200:
-                    log("server ready")
+                    log(f"server ready{tag}")
                     return proc
         except Exception:
             pass
-    log(open(f"{ROOT}/server.log").read()[-3000:])
-    raise SystemExit("server failed to start")
+    log(open(f"{ROOT}/server{tag}.log").read()[-3000:])
+    proc.terminate()
+    raise RuntimeError(f"server failed to start{tag}")
+
+
+BENCH_PROMPT = "Напиши ровно 200 слов о том, почему небо синее. Без списков и заголовков."
+
+
+def bench_once(max_tokens=300):
+    messages = [{"role": "user", "content": BENCH_PROMPT}]
+    t0 = time.time()
+    j = complete(messages, max_tokens=max_tokens, temperature=0.0)
+    dt = time.time() - t0
+    usage = j.get("usage", {})
+    ct = usage.get("completion_tokens") or 0
+    return {"seconds": round(dt, 2), "completion_tokens": ct,
+            "tok_s": round(ct / dt, 2) if dt > 0 and ct else None,
+            "usage": usage, "finish": j["choices"][0].get("finish_reason")}
 
 
 def complete(messages, tools=None, max_tokens=700, temperature=0.7):
@@ -477,9 +541,7 @@ def run_task(task, index):
     }
 
 
-def main():
-    proc = build_and_start()
-    results = [run_task(t, i + 1) for i, t in enumerate(CONFIG.get("tasks", []))]
+def _write_outputs(results):
     os.makedirs("/kaggle/working", exist_ok=True)
     with open("/kaggle/working/answers.json", "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
@@ -496,6 +558,68 @@ def main():
                         f.write(f"- [{it.get('title','')}]({it.get('url','')}) — {it.get('snippet','')[:200]}\n")
                 f.write("\n")
             f.write(r["answer"] + "\n\n---\n\n")
+
+
+def run_bench():
+    helptxt = help_text()
+    has = lambda flag: flag in helptxt
+    fa = ("-fa" in helptxt) or ("--flash-attn" in helptxt)
+    variants = [{"name": "mmap", "extra": []},
+                {"name": "nolm", "extra": ["--load-mode", "none"]}]
+    if fa:
+        variants.append({"name": "nolm_fa",
+                         "extra": ["--load-mode", "none", "-fa", "on"]})
+    variants = CONFIG.get("bench_variants") or variants
+    avail = mem_available_gb()
+    if avail < 27:
+        log(f"MemAvailable={avail:.1f}G < 27G -> skip full-RAM (load-mode none) variants")
+        variants = [v for v in variants if "none" not in (v.get("extra") or [])]
+    out = []
+    for v in variants:
+        name = v["name"]
+        extra = list(v.get("extra") or [])
+        ngl = int(v.get("ngl", 0))
+        try:
+            proc = start_server(extra, ngl, tag="_" + name)
+        except Exception as exc:
+            out.append({"name": name, "extra": extra, "ngl": ngl,
+                        "error": f"start failed: {exc}"})
+            log(f"BENCH {name}: START FAILED: {exc}")
+            continue
+        time.sleep(3)
+        try:
+            res = bench_once(int(v.get("max_tokens", 300)))
+        except Exception as exc:
+            res = {"error": str(exc)}
+        res.update({"name": name, "extra": extra, "ngl": ngl})
+        out.append(res)
+        log(f"BENCH {name}: {json.dumps(res, ensure_ascii=False)}")
+        try:
+            proc.terminate()
+        except Exception:
+            pass
+        time.sleep(10)
+    os.makedirs("/kaggle/working", exist_ok=True)
+    with open("/kaggle/working/answers.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+    with open("/kaggle/working/bench.md", "w", encoding="utf-8") as f:
+        f.write("# Qwen4 CPU bench\n\n| variant | ngl | extra | tok/s | tokens | sec |\n")
+        f.write("|---|---|---|---|---|---|\n")
+        for r in out:
+            f.write(f"| {r['name']} | {r['ngl']} | {' '.join(r['extra']) or '-'} | "
+                    f"{r.get('tok_s')} | {r.get('completion_tokens')} | {r.get('seconds')} |\n")
+    log("DONE bench -> /kaggle/working/bench.md")
+
+
+def main():
+    build_once()
+    if CONFIG.get("bench"):
+        run_bench()
+        return
+    proc = start_server(CONFIG.get("server_extra") or [],
+                        int(CONFIG.get("n_gpu_layers", 0)), tag="")
+    results = [run_task(t, i + 1) for i, t in enumerate(CONFIG.get("tasks", []))]
+    _write_outputs(results)
     proc.terminate()
     log("\nDONE -> /kaggle/working/answers.md")
 

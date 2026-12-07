@@ -96,7 +96,7 @@ def build_tasks(args: argparse.Namespace) -> list[dict]:
              "max_tokens": args.max_tokens, "temperature": args.temperature}]
 
 
-def make_metadata(slug: str, title: str, gpu: bool) -> dict:
+def make_metadata(slug: str, title: str, gpu: bool, secrets_dataset: str = "") -> dict:
     return {
         "id": slug,
         "title": title,
@@ -107,7 +107,7 @@ def make_metadata(slug: str, title: str, gpu: bool) -> dict:
         "enable_gpu": gpu,
         "enable_tpu": False,
         "enable_internet": True,
-        "dataset_sources": [],
+        "dataset_sources": [secrets_dataset] if secrets_dataset else [],
         "competition_sources": [],
         "kernel_sources": [],
         "model_sources": [],
@@ -146,6 +146,10 @@ def main() -> None:
     ap.add_argument("--slug", default=DEFAULT_SLUG, help=f"Kaggle slug (по умолчанию {DEFAULT_SLUG})")
     ap.add_argument("--title", default="qwen4 worker")
     ap.add_argument("--gpu", action="store_true", help="включить GPU (P100; может не ускорить)")
+    ap.add_argument("--bench", action="store_true", help="бенч tok/s: mmap vs --no-mmap(+fa)")
+    ap.add_argument("--server-extra", default="", help="доп. флаги llama-server через пробел")
+    ap.add_argument("--ngl", type=int, default=0, help="-ngl (слоёв на GPU)")
+    ap.add_argument("--secrets-dataset", default="", help="приватный Kaggle-датасет со secrets.json")
     ap.add_argument("--max-tokens", type=int, default=700)
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--timeout", type=int, default=45, help="минут ожидания")
@@ -155,8 +159,14 @@ def main() -> None:
     if not TEMPLATE.is_file():
         fail(f"нет шаблона ядра: {TEMPLATE}")
 
-    tasks = build_tasks(args)
+    tasks = [] if args.bench else build_tasks(args)
     config = {"tasks": tasks}
+    if args.bench:
+        config["bench"] = True
+    if args.server_extra:
+        config["server_extra"] = args.server_extra.split()
+    if args.ngl:
+        config["n_gpu_layers"] = args.ngl
     if os.environ.get("Q4_SEARXNG_URL"):
         config["searxng_url"] = os.environ["Q4_SEARXNG_URL"]
     b64 = base64.b64encode(json.dumps(config, ensure_ascii=False).encode("utf-8")).decode("ascii")
@@ -166,7 +176,7 @@ def main() -> None:
         script = TEMPLATE.read_text(encoding="utf-8").replace("__Q4_CONFIG_B64__", b64)
         (workdir / "qwen4_kernel.py").write_text(script, encoding="utf-8")
         (workdir / "kernel-metadata.json").write_text(
-            json.dumps(make_metadata(args.slug, args.title, args.gpu), indent=2),
+            json.dumps(make_metadata(args.slug, args.title, args.gpu, args.secrets_dataset), indent=2),
             encoding="utf-8")
 
         push = run(["kaggle", "kernels", "push", "-p", str(workdir)], timeout=180)
@@ -181,9 +191,12 @@ def main() -> None:
         run(["kaggle", "kernels", "output", args.slug, "-p", str(outdir)], timeout=300)
 
         answers_md = outdir / "answers.md"
+        bench_md = outdir / "bench.md"
         answers_json = outdir / "answers.json"
         if answers_md.is_file():
             print(answers_md.read_text(encoding="utf-8"))
+        elif bench_md.is_file():
+            print(bench_md.read_text(encoding="utf-8"))
         if answers_json.is_file():
             say(f"JSON: {answers_json}")
         if status != "COMPLETE":
