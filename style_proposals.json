@@ -3,6 +3,42 @@
   "_note": "ОС yaromat → merge.py",
   "candidates": [
     {
+      "name": "scout_neutral_mid_muted",
+      "note": "scout: neutral mid muted",
+      "eq": "contrast=0.9:saturation=0.53:brightness=0.023:gamma=0.975",
+      "balance": null,
+      "grain": [
+        12,
+        17
+      ],
+      "vignette": "angle=PI/4.5",
+      "_src": "9361212.jpg"
+    },
+    {
+      "name": "scout_neutral_night_muted",
+      "note": "scout: neutral night muted",
+      "eq": "contrast=0.9:saturation=0.69:brightness=-0.052:gamma=1.056",
+      "balance": "rm=0.061:bm=-0.068:rh=0.058:bh=-0.072",
+      "grain": [
+        12,
+        17
+      ],
+      "vignette": "angle=PI/4.5",
+      "_src": "36001774.jpg"
+    },
+    {
+      "name": "scout_neutral_bright_muted",
+      "note": "scout: neutral bright muted",
+      "eq": "contrast=0.9:saturation=0.64:brightness=0.06:gamma=0.9",
+      "balance": "rm=0.088:bm=-0.087:rh=0.042:bh=-0.052",
+      "grain": [
+        12,
+        17
+      ],
+      "vignette": "angle=PI/4.5",
+      "_src": "50828591.jpg"
+    },
+    {
       "name": "scout_neutral_night_soft",
       "note": "scout: neutral night soft",
       "eq": "contrast=1.09:saturation=1.0:brightness=-0.1:gamma=1.08",
@@ -12,7 +48,7 @@
         17
       ],
       "vignette": "angle=PI/4.5",
-      "_src": "17599987.jpg"
+      "_src": "41977283.jpg"
     },
     {
       "name": "scout_neutral_night_soft_2",
@@ -24,7 +60,19 @@
         17
       ],
       "vignette": "angle=PI/4.5",
-      "_src": "32983977.jpg"
+      "_src": "54768968.jpg"
+    },
+    {
+      "name": "scout_green_mid_soft",
+      "note": "scout: green mid soft",
+      "eq": "contrast=1.03:saturation=1.1:brightness=-0.02:gamma=1.021",
+      "balance": "gs=0.051:bs=-0.065:rm=0.1:gm=0.037:bm=-0.1:rh=0.1:gh=0.076:bh=-0.1",
+      "grain": [
+        12,
+        17
+      ],
+      "vignette": "angle=PI/4.5",
+      "_src": "39496081.jpg"
     }
   ]
 }

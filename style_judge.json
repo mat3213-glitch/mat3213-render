@@ -1,24 +1,56 @@
 {
   "verdicts": [
     {
-      "name": "scout_neutral_night_soft",
+      "name": "scout_neutral_mid_muted",
       "keep": false,
-      "score": 5.0,
+      "score": 4.0,
       "votes": "0/1",
       "status": "отклонён",
-      "reason": "недостаточный teal, тени слишком черные"
+      "reason": "Слишком тёплый"
+    },
+    {
+      "name": "scout_neutral_night_muted",
+      "keep": false,
+      "score": 4.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "Тёплый"
+    },
+    {
+      "name": "scout_neutral_bright_muted",
+      "keep": false,
+      "score": 4.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "Слишком тёплый"
+    },
+    {
+      "name": "scout_neutral_night_soft",
+      "keep": false,
+      "score": 4.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "Слишком тёплый"
     },
     {
       "name": "scout_neutral_night_soft_2",
+      "keep": false,
+      "score": 4.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "Слишком тёплый"
+    },
+    {
+      "name": "scout_green_mid_soft",
       "keep": true,
-      "score": 8.0,
+      "score": 9.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "deep teal, холодные тени, мягкий свет, чистый"
+      "reason": "Совпадает с нашим deep teal"
     }
   ],
   "recommend_merge": [
-    "scout_neutral_night_soft_2"
+    "scout_green_mid_soft"
   ],
   "disputed": [],
   "_generated": "2026-12-08",
