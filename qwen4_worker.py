@@ -55,6 +55,20 @@ def run(cmd: list[str], *, timeout: int | None = None) -> subprocess.CompletedPr
 
 
 def build_tasks(args: argparse.Namespace) -> list[dict]:
+    if getattr(args, "tasks_file", ""):
+        path = Path(args.tasks_file)
+        if not path.is_file():
+            fail(f"нет файла задач: {path}")
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            fail(f"невалидный JSON задач: {exc}")
+        if not isinstance(data, list) or not data:
+            fail("--tasks-file должен быть непустым JSON-массивом задач")
+        for i, t in enumerate(data):
+            if not isinstance(t, dict) or "mode" not in t:
+                fail(f"задача #{i} должна быть объектом с полем mode")
+        return data
     if getattr(args, "prompt_file", ""):
         path = Path(args.prompt_file)
         if not path.is_file():
@@ -142,6 +156,7 @@ def wait_complete(slug: str, timeout_min: int) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description="Qwen4 uncensored Kaggle worker")
     ap.add_argument("--mode", choices=["chat", "web", "fetch", "repo-scout"], default="chat")
+    ap.add_argument("--tasks-file", help="JSON-список задач [...] — батч с одной загрузкой модели")
     ap.add_argument("--prompt", help="промпт для chat/web/fetch")
     ap.add_argument("--prompt-file", help="файл с промптом (приоритетнее --prompt)")
     ap.add_argument("--url", help="URL для --mode fetch")
@@ -150,11 +165,13 @@ def main() -> None:
     ap.add_argument("--findings", help="находки repo_scout строкой")
     ap.add_argument("--combo", action="store_true", help="smoke: web + repo-scout за один прогон")
     ap.add_argument("--slug", default=DEFAULT_SLUG, help=f"Kaggle slug (по умолчанию {DEFAULT_SLUG})")
-    ap.add_argument("--title", default="qwen4 worker")
+    ap.add_argument("--title", default="", help="заголовок ядра (по умолчанию из slug)")
     ap.add_argument("--gpu", action="store_true", help="включить GPU (P100; может не ускорить)")
     ap.add_argument("--bench", action="store_true", help="бенч tok/s: mmap vs --no-mmap(+fa)")
     ap.add_argument("--server-extra", default="", help="доп. флаги llama-server через пробел")
-    ap.add_argument("--ngl", type=int, default=0, help="-ngl (слоёв на GPU)")
+    ap.add_argument("--ngl", type=int, default=0, help="-ngl (слоёв на GPU; при --gpu по умолчанию 99)")
+    ap.add_argument("--tensor-split", default="", help="--tensor-split для мульти-GPU, напр. 1,1")
+    ap.add_argument("--n-ctx", type=int, default=4096, help="размер контекста llama-server (-c)")
     ap.add_argument("--secrets-dataset", default="", help="приватный Kaggle-датасет со secrets.json")
     ap.add_argument("--max-tokens", type=int, default=700)
     ap.add_argument("--temperature", type=float, default=0.7)
@@ -166,9 +183,16 @@ def main() -> None:
         fail(f"нет шаблона ядра: {TEMPLATE}")
 
     tasks = [] if args.bench else build_tasks(args)
-    config = {"tasks": tasks}
+    config = {"tasks": tasks, "n_ctx": args.n_ctx}
     if args.bench:
         config["bench"] = True
+    if args.gpu:
+        config["gpu"] = True
+        if not args.ngl:
+            args.ngl = 99
+        config["tensor_split"] = args.tensor_split or "1,1"
+    elif args.tensor_split:
+        config["tensor_split"] = args.tensor_split
     if args.server_extra:
         config["server_extra"] = args.server_extra.split()
     if args.ngl:
@@ -179,10 +203,11 @@ def main() -> None:
 
     workdir = Path(tempfile.mkdtemp(prefix="qwen4-kernel-"))
     try:
+        title = args.title or args.slug.split("/")[-1].replace("-", " ").replace("_", " ")
         script = TEMPLATE.read_text(encoding="utf-8").replace("__Q4_CONFIG_B64__", b64)
         (workdir / "qwen4_kernel.py").write_text(script, encoding="utf-8")
         (workdir / "kernel-metadata.json").write_text(
-            json.dumps(make_metadata(args.slug, args.title, args.gpu, args.secrets_dataset), indent=2),
+            json.dumps(make_metadata(args.slug, title, args.gpu, args.secrets_dataset), indent=2),
             encoding="utf-8")
 
         push = run(["kaggle", "kernels", "push", "-p", str(workdir)], timeout=180)

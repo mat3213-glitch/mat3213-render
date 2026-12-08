@@ -247,7 +247,9 @@ def fetch_url(url, limit=6000):
 # ---------------------------------------------------------------- model + server
 def build_once():
     os.makedirs(ROOT, exist_ok=True)
-    sh("date -u; free -h; nproc; df -h /tmp /kaggle/working")
+    gpu = bool(CONFIG.get("gpu"))
+    sh("date -u; free -h; nproc; df -h /tmp /kaggle/working"
+       + ("; nvidia-smi -L 2>&1 || true" if gpu else ""))
     for attempt in range(1, 5):
         r = sh(f'curl -sL --http1.1 --retry 8 --retry-delay 5 -C - '
                f'-o "{MODEL}" "{MODEL_URL}"', timeout=1800, show=False, check=False)
@@ -264,9 +266,11 @@ def build_once():
            "git remote add origin https://github.com/ggml-org/llama.cpp && "
            f"git fetch --depth 1 origin {LLAMA_COMMIT} && git checkout -q FETCH_HEAD",
            timeout=900, show=False)
-    sh(f"cd {LL} && cmake -B build -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF "
+    # CUDA backend only when GPU is requested: T4 = sm_75. CPU builds stay lean.
+    cuda = " -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75" if gpu else ""
+    sh(f"cd {LL} && cmake -B build -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF{cuda} "
        ">/tmp/cmake.log 2>&1 && cmake --build build -j4 --target llama-server "
-       ">/tmp/build.log 2>&1", timeout=2400, show=False)
+       ">/tmp/build.log 2>&1", timeout=3600, show=False)
 
 
 _HELP_CACHE = {}
@@ -288,7 +292,7 @@ def mem_available_gb():
     return 0.0
 
 
-def start_server(extra=None, ngl=0, tag=""):
+def start_server(extra=None, ngl=0, tag="", split=None):
     helptxt = help_text()
     has = lambda flag: flag in helptxt
     extra = list(extra or [])
@@ -297,9 +301,12 @@ def start_server(extra=None, ngl=0, tag=""):
     lm_none = any(a in ("--load-mode", "-lm") and i + 1 < len(extra)
                   and extra[i + 1] in ("none", "mlock")
                   for i, a in enumerate(extra))
+    n_ctx = int(CONFIG.get("n_ctx", 4096))
     args = [SERVER, "-m", MODEL, "--host", "127.0.0.1", "--port", str(PORT),
             "-ngl", str(ngl), "--no-warmup", "--jinja", "-t", "4", "-tb", "4",
-            "-b", "32", "-ub", "32", "-c", "4096", "-np", "1"]
+            "-b", "32", "-ub", "32", "-c", str(n_ctx), "-np", "1"]
+    if split:
+        args += ["--tensor-split", str(split)]
     use_full_ram = (not has_lm) and mem_available_gb() >= 27
     if not has_lm and has("--load-mode"):
         args += ["--load-mode", "none" if use_full_ram else "mmap"]
@@ -616,8 +623,9 @@ def main():
     if CONFIG.get("bench"):
         run_bench()
         return
-    proc = start_server(CONFIG.get("server_extra") or [],
-                        int(CONFIG.get("n_gpu_layers", 0)), tag="")
+    ngl = int(CONFIG.get("n_gpu_layers", 0))
+    split = CONFIG.get("tensor_split") or ("1,1" if CONFIG.get("gpu") and ngl else None)
+    proc = start_server(CONFIG.get("server_extra") or [], ngl, tag="", split=split)
     results = [run_task(t, i + 1) for i, t in enumerate(CONFIG.get("tasks", []))]
     _write_outputs(results)
     proc.terminate()

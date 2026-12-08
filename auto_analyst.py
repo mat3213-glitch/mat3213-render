@@ -431,12 +431,16 @@ def text_generate(prompt: str, timeout: int = 420) -> str:
         log("  [text-worker] kimi исключён -> openrouter")
         worker = "openrouter"
     order = {"gemini": ["gemini"], "openrouter": ["openrouter"],
-             "auto": ["gemini", "openrouter"]}.get(worker, [worker])
+             "auto": ["gemini", "openrouter"],
+             "qwen4": ["qwen4"],
+             "qwen4auto": ["qwen4", "gemini", "openrouter"]}.get(worker, [worker])
     errors = []
     for name in order:
         try:
             if name == "gemini":
                 text = gemini_generate(prompt, timeout, strict=len(order) > 1)
+            elif name == "qwen4":
+                text = qwen4_generate(prompt)
             else:
                 text = openrouter_generate(prompt, timeout)
         except Exception as exc:
@@ -448,6 +452,75 @@ def text_generate(prompt: str, timeout: int = 420) -> str:
         errors.append(f"{name}: пустой ответ")
         log(f"  [text-worker] {name}: пустой ответ")
     raise RuntimeError("текстовый воркер не ответил — " + " | ".join(errors))
+
+
+# ── Qwen4 (Kaggle GPU) батч-воркер ─────────────────────────────────────────────────
+# Один прогон = одна загрузка 23 ГБ модели на 2×T4. Батчим все цели в один kernel,
+# чтобы не качать модель N раз. Модель IQ2-uncensored → JSON не гарантирован,
+# поэтому каждый ответ дополнительно валидируется, а при провале — фолбэк на openrouter.
+
+Q4_WORKER = HERE / "qwen4_worker.py"
+Q4_SLUG = os.environ.get("Q4_KERNEL_SLUG", "mat3213/qwen4-analyst")
+Q4_CTX_LIMIT = int(os.environ.get("Q4_CTX_LIMIT", "9000"))
+Q4_GPU = os.environ.get("Q4_GPU", "1").strip() not in ("0", "false", "no", "")
+Q4_MAX_TOKENS = int(os.environ.get("Q4_MAX_TOKENS", "1400"))
+
+
+def _qwen4_run(tasks: list[dict], *, timeout_min: int, slug: str | None = None,
+               gpu: bool = True, n_ctx: int = 8192) -> list:
+    """Пуш одного Kaggle-ядра с батчем задач; возвращает список из answers.json."""
+    if not Q4_WORKER.is_file():
+        raise RuntimeError(f"qwen4_worker.py не найден: {Q4_WORKER}")
+    tmp = tempfile.mkdtemp(prefix="q4tasks-")
+    tasks_path = Path(tmp) / "tasks.json"
+    out_dir = Path(tmp) / "out"
+    tasks_path.write_text(json.dumps(tasks, ensure_ascii=False), encoding="utf-8")
+    cmd = ["python3", str(Q4_WORKER), "--tasks-file", str(tasks_path),
+           "--slug", slug or Q4_SLUG, "--n-ctx", str(n_ctx),
+           "--timeout", str(timeout_min), "--out", str(out_dir)]
+    if gpu:
+        cmd += ["--gpu"]
+    log(f"  [qwen4] {len(tasks)} задач → Kaggle {slug or Q4_SLUG} (gpu={gpu}, timeout {timeout_min}m)")
+    rc, out = sh(cmd, timeout=timeout_min * 60 + 600)
+    answers_json = out_dir / "answers.json"
+    if not answers_json.is_file():
+        raise RuntimeError(f"qwen4: нет answers.json (rc={rc}): {out[-500:]}")
+    data = json.loads(answers_json.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise RuntimeError("qwen4: answers.json — не список")
+    return data
+
+
+def qwen4_generate(prompt: str, timeout_min: int = 60) -> str:
+    res = _qwen4_run([{"mode": "chat", "prompt": prompt, "max_tokens": Q4_MAX_TOKENS,
+                       "temperature": 0.2}], timeout_min=timeout_min, gpu=Q4_GPU)
+    return (res[0].get("answer") or "").strip() if res else ""
+
+
+def qwen4_batch_generate(prompts: list[str], timeout_min: int = 180) -> list[str]:
+    tasks = [{"mode": "chat", "prompt": p, "max_tokens": Q4_MAX_TOKENS, "temperature": 0.2}
+             for p in prompts]
+    res = _qwen4_run(tasks, timeout_min=timeout_min, gpu=Q4_GPU)
+    if len(res) != len(prompts):
+        raise RuntimeError(f"qwen4: ответов {len(res)} != задач {len(prompts)}")
+    return [(r.get("answer") or "").strip() for r in res]
+
+
+def _analysis_from_text(prompt: str, out: str) -> dict:
+    """Парсинг ответа Qwen4 в анализ; при невалидном JSON — детерминированный фолбэк."""
+    data = _extract_json(out)
+    if not data:
+        log("  [qwen4] JSON не распознан — фолбэк openrouter (strict)")
+        try:
+            fb = openrouter_generate(prompt, strict=True)
+            data = _extract_json(fb)
+        except Exception as exc:
+            return {"_error": f"qwen4 без JSON, фолбэк упал: {str(exc)[:160]}; qwen4: {out[:200]}"}
+        if not data:
+            return {"_error": f"qwen4 и фолбэк без JSON: {out[:300]}"}
+    if not isinstance(data.get("scores"), dict) or not data["scores"]:
+        return {"_error": f"в ответе нет scores: {out[:300]}"}
+    return data
 
 
 def _extract_json(s: str) -> dict | None:
@@ -467,7 +540,7 @@ def _extract_json(s: str) -> dict | None:
     return None
 
 
-def analyze(ctx: dict, rubric: dict) -> dict:
+def build_analysis_prompt(ctx: dict, rubric: dict, ctx_limit: int = 14000) -> str:
     crit = rubric["criteria"]
     crit_lines = "\n".join(f'  - "{cid}": {c["desc"]}' for cid, c in crit.items())
     hr_lines = "\n".join(f'  - "{h["id"]}": {h["desc"]}' for h in rubric["hard_rejects"])
@@ -481,7 +554,7 @@ def analyze(ctx: dict, rubric: dict) -> dict:
         f"ДЕРЕВО ФАЙЛОВ (до 200):\n{ctx['tree']}\n\n"
         f"МАНИФЕСТЫ: {json.dumps(list(ctx['manifests'].keys()))}\n"
         + "\n".join(f"--- {k} ---\n{v}" for k, v in ctx["manifests"].items())
-    )[:14000]
+    )[:ctx_limit]
 
     prompt = f"""Ты — технический разведчик инструментов для контент-фабрики. Оцени цель по рубрике и верни СТРОГО ОДИН JSON-объект, без текста до/после.
 
@@ -514,7 +587,11 @@ def analyze(ctx: dict, rubric: dict) -> dict:
   "autonomy": "можно ли сделать этот инструмент НЕЗАВИСИМЫМ от внешних триггеров (человека/ИИ) — на cron/GH Actions/self-feed? yes/partial/no + как именно",
   "verdict": "1-2 предложения: брать/на заметку/мимо и почему"
 }}"""
+    return prompt
 
+
+def analyze(ctx: dict, rubric: dict) -> dict:
+    prompt = build_analysis_prompt(ctx, rubric)
     try:
         out = text_generate(prompt)
     except Exception as exc:
@@ -717,11 +794,7 @@ def route_of(a, score, rubric) -> str:
     return "SKIP (низкий скор)"
 
 
-def process(url, rubric) -> dict:
-    slug = slug_of(url)
-    log(f"▶ {url}  →  {slug}")
-    ctx = fetch(url, WORKDIR / slug)
-    a = analyze(ctx, rubric)
+def finalize(url, slug, ctx, a) -> dict:
     analysis_failed = "_error" in a
     if analysis_failed:
         log(f"  ANALYSIS_ERR {url}: {a['_error'][:300]}")
@@ -786,6 +859,95 @@ def process(url, rubric) -> dict:
             "analysis_failed": analysis_failed}
 
 
+def process(url, rubric) -> dict:
+    slug = slug_of(url)
+    log(f"▶ {url}  →  {slug}")
+    ctx = fetch(url, WORKDIR / slug)
+    a = analyze(ctx, rubric)
+    return finalize(url, slug, ctx, a)
+
+
+# Junk/mirror/non-repo targets не переразбираем: это мусор скорости и внимания.
+_JUNK_RE = re.compile(
+    r"(?:/\.github$)|cervicalcanalleadacidbattery|red-giant-pluraleyes", re.IGNORECASE)
+
+
+def collect_failed_targets() -> list[str]:
+    """Цели с упавшим/отсутствующим анализом на ЯД (analysis_failed / score=null)."""
+    raw: list[str] = []
+    with tempfile.TemporaryDirectory(prefix="analyst-failed-") as td:
+        copied = rclone("copy", YD_TOOLS, td, "--include", "*/report.json")
+        if copied.returncode != 0:
+            raise RuntimeError(f"cannot download analyst reports: {copied.stderr[-300:]}")
+        for path in Path(td).rglob("report.json"):
+            try:
+                j = json.loads(path.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if not (j.get("analysis_failed") or j.get("score") is None
+                    or "ANALYSIS_ERROR" in str(j.get("route", ""))):
+                continue
+            url = j.get("url") or ""
+            if _JUNK_RE.search(url):
+                log(f"failed target skipped as junk: {url}")
+                continue
+            raw.append(url)
+    ledger = ScoutLedger(LEDGER_PATH)
+    seen, out = set(), []
+    for value in raw:
+        target = normalize_analyst_target(value)
+        if not target:
+            continue
+        full_name = github_full_name(target)
+        if full_name and ledger.contains(full_name):
+            continue
+        key = target.casefold()
+        if key not in seen:
+            seen.add(key); out.append(target)
+    return out
+
+
+def process_targets_qwen4(targets: list[str], rubric: dict, timeout_min: int = 180) -> None:
+    """Батч через Qwen4: fetch всех целей → ОДИН Kaggle-ран на 2×T4 → разбор → отчёты."""
+    prepared = []
+    for url in targets:
+        slug = slug_of(url)
+        log(f"▶ fetch {url}  →  {slug}")
+        try:
+            ctx = fetch(url, WORKDIR / slug)
+        except Exception as exc:
+            log(f"  fetch ERR {url}: {type(exc).__name__}: {exc}")
+            prepared.append((url, slug, None, None))
+            continue
+        prompt = build_analysis_prompt(ctx, rubric, ctx_limit=Q4_CTX_LIMIT)
+        prepared.append((url, slug, ctx, prompt))
+
+    live = [p for p in prepared if p[2] is not None]
+    if not live:
+        raise RuntimeError("qwen4-batch: ни одна цель не подготовлена (все fetch упали)")
+    log(f"qwen4-batch: {len(live)} целей → один Kaggle-ран (это долго: модель 23 ГБ, 2×T4)")
+
+    answers = qwen4_batch_generate([p[3] for p in live], timeout_min=timeout_min)
+
+    failed, degraded = [], []
+    for (url, slug, ctx, prompt), out in zip(live, answers):
+        a = _analysis_from_text(prompt, out)
+        if "_error" in a:
+            log(f"  ANALYSIS_ERR {url}: {a['_error'][:200]}")
+            degraded.append(url)
+        try:
+            finalize(url, slug, ctx, a)
+        except Exception as exc:
+            failed.append(url)
+            log(f"  ERR {url}: {type(exc).__name__}: {exc}")
+            tg(f"❌ Qwen4-разбор упал на {url}: {str(exc)[:200]}")
+    if degraded:
+        raise RuntimeError(f"{len(degraded)} target(s) без валидного анализа "
+                           f"(Qwen4+фолбэк): " + ", ".join(degraded))
+    if failed:
+        raise RuntimeError(f"{len(failed)} target(s) failed to persist report")
+
+
 def process_targets(targets: list[str], rubric: dict) -> None:
     """Каждая цель обязана дать отчёт; падение анализатора — тоже провал джобы.
 
@@ -826,6 +988,11 @@ def main():
                     help="только напечатать JSON-список целей (для matrix), очередь→done")
     ap.add_argument("--rebuild-board", action="store_true",
                     help="финальная джоба: пересобрать ADOPTION_BOARD из report.json на ЯД")
+    ap.add_argument("--from-failed", action="store_true",
+                    help="добавить цели с упавшим/отсутствующим анализом из verified_tools на ЯД")
+    ap.add_argument("--qwen4-batch", action="store_true",
+                    help="батч через Qwen4 на Kaggle 2×T4 (один kernel на все цели)")
+    ap.add_argument("--timeout-min", type=int, default=180, help="таймаут ожидания Kaggle-ядра (мин)")
     args = ap.parse_args()
 
     OUTDIR.mkdir(parents=True, exist_ok=True)
@@ -837,9 +1004,19 @@ def main():
 
     rubric = load_rubric()
     targets = collect_targets(args)
+    if args.from_failed:
+        extra = collect_failed_targets()
+        have = set(targets)
+        targets += [t for t in extra if t not in have]
+        log(f"from-failed: +{len(extra)} целей (итого {len(targets)})")
     if not targets:
         log("целей нет"); return
     log(f"целей: {len(targets)}")
+
+    if args.qwen4_batch:
+        process_targets_qwen4(targets, rubric, timeout_min=args.timeout_min)
+        log("done (qwen4-batch)")
+        return
 
     # ОБЫЧНЫЙ режим (одна джоба, несколько целей последовательно). В matrix-фан-ауте
     # каждая параллельная джоба зовёт скрипт с ОДНОЙ целью; доску собирает финальная джоба.

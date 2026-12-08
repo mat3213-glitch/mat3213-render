@@ -1,0 +1,99 @@
+name: qwen4 reanalyze (failed targets)
+
+# Перепрогон УПАВШИХ разборов анализатора через Qwen4 (Kaggle 2×T4, батч).
+# Один Kaggle-kernel на все цели: модель 23 ГБ грузится один раз, затем все промпты
+# идут подряд. Невалидный JSON от IQ2-uncensored → фолбэк openrouter (strict).
+# Отчёты пишутся в тот же verified_tools/<slug>/ на ЯД, доска пересобирается после.
+#
+# Требует секреты репозитория: KAGGLE_USERNAME, KAGGLE_KEY (для `kaggle kernels push`),
+# плюс обычные YDRIVE_*, OPENROUTER_API_KEY, GEMINI_API_KEY*, CLOUDFLARE_WORKER,
+# TELEGRAM_BOT_TOKEN, SCOUT_CHAT_ID.
+#
+# Запуск: Actions → "qwen4 reanalyze (failed targets)" → Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "URL через пробел (пусто + from_failed = только упавшие из verified_tools)"
+        required: false
+        type: string
+      from_failed:
+        description: "Добавить цели с упавшим/отсутствующим анализом (analysis_failed / score=null)"
+        required: false
+        type: boolean
+        default: true
+      timeout_min:
+        description: "Таймаут ожидания Kaggle-kernel (мин)"
+        required: false
+        type: string
+        default: "180"
+      gpu:
+        description: "Kaggle GPU (2×T4). Выключи, если GPU-квота недоступна — уйдёт на CPU (медленно)."
+        required: false
+        type: boolean
+        default: true
+      thread:
+        description: "TG-тред разборов (1653=GROK SCOUT, 1699=REPO SCOUT; пусто=1653)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qwen4-reanalyze
+  cancel-in-progress: false
+
+jobs:
+  reanalyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # was v4
+      - name: Deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y --fix-missing rclone
+          pip install -q pyyaml kaggle
+      - name: Configure rclone ydrive
+        env:
+          YDRIVE_CLIENT_ID:     ${{ secrets.YDRIVE_CLIENT_ID }}
+          YDRIVE_CLIENT_SECRET: ${{ secrets.YDRIVE_CLIENT_SECRET }}
+          YDRIVE_TOKEN:         ${{ secrets.YDRIVE_TOKEN }}
+        run: |
+          mkdir -p "$HOME/.config/rclone"
+          printf '[ydrive]\ntype = yandex\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' \
+            "$YDRIVE_CLIENT_ID" "$YDRIVE_CLIENT_SECRET" "$YDRIVE_TOKEN" \
+            > "$HOME/.config/rclone/rclone.conf"
+      - name: Reanalyze (Qwen4 batch on Kaggle GPU)
+        env:
+          KAGGLE_USERNAME:     ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY:          ${{ secrets.KAGGLE_KEY }}
+          CLOUDFLARE_WORKER:   ${{ secrets.CLOUDFLARE_WORKER }}
+          TELEGRAM_BOT_TOKEN:  ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SCOUT_CHAT_ID:       ${{ secrets.SCOUT_CHAT_ID }}
+          GITHUB_TOKEN:        ${{ secrets.GITHUB_TOKEN }}
+          SCOUT_THREAD:        ${{ inputs.thread }}
+          GEMINI_API_KEY:      ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2:    ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3:    ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_MODEL:        ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          OPENROUTER_API_KEY:  ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODELS:   ${{ vars.OPENROUTER_MODELS || 'nvidia/nemotron-3-super-120b-a12b:free,openrouter/free' }}
+          ANALYST_WEB:         ${{ vars.ANALYST_WEB || '1' }}
+          Q4_GPU:              ${{ inputs.gpu && '1' || '0' }}
+        run: |
+          ARGS=(--qwen4-batch --timeout-min "${{ inputs.timeout_min }}")
+          if [ -n "${{ inputs.targets }}" ]; then ARGS+=(--targets "${{ inputs.targets }}"); fi
+          if [ "${{ inputs.from_failed }}" = "true" ]; then ARGS+=(--from-failed); fi
+          python3 auto_analyst.py "${ARGS[@]}"
+      - name: Rebuild adoption board
+        if: always()
+        env:
+          CLOUDFLARE_WORKER:   ${{ secrets.CLOUDFLARE_WORKER }}
+          TELEGRAM_BOT_TOKEN:  ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SCOUT_CHAT_ID:       ${{ secrets.SCOUT_CHAT_ID }}
+        run: python3 auto_analyst.py --rebuild-board
+      - name: Report to memory_os feed
+        if: always()
+        run: python3 memos_emit.py gh-ai qwen4_reanalyze ${{ job.status }} "kernel=qwen4-analyst"
