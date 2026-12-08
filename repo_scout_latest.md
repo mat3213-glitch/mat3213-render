@@ -1,74 +1,10 @@
-# Repo Scout — 2026-12-07T23:38:02.677364
-Всего в шортлисте: 8
-- **open201miles/ai-media-editor** ⭐10 [video]
-  - https://github.com/open201miles/ai-media-editor
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `timeline_review` (priority 9): Компактное timeline/transcript-представление для дешёвого ревью режиссуры без передачи видео целиком в LLM.
-  - 🔎 evidence: query matched: transcript based video editing
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — WhisperX и EDL уже есть; ценен только компактный review surface
-  - 💡 Предоставляет инструмент для локального редактирования видео на основе транскрипта и скриптов. Закрывает потребность в компактном timeline-представлении для дешёвого ревью. Интеграция спорна из-за дублирования WhisperX и риска лишней сложности.
-  - 📄 Local AI media editor for video, audio and podcasts with local transcription, transcript-based cuts, Hyperframes motion graphics and agent-driven edits
-- **naiiereldeeb/shot-guide-prompts** ⭐0 [craft]
-  - https://github.com/naiiereldeeb/shot-guide-prompts
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: camera movement prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Содержит редактируемые операторские промпты и Python-инструмент для сравнения движений камеры. Закрывает нехватку проверяемых схем для облачной i2v-генерации. Интеграция оправдана только точечным заимствованием новых формулировок из-за риска дублирования.
-  - 📄 Editable Arabic and English cinematography prompts and a Python tool for comparing camera movement and focus.
-- **billalben/pixstock-nx** ⭐0 [source]
-  - https://github.com/billalben/pixstock-nx
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `stock_source_adapters` (priority 7): Надёжные headless-адаптеры легального stock-видео с лицензией, retry и метаданными происхождения.
-  - 🔎 evidence: query matched: stock video api
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — Coverr/Pexels/Wikimedia уже работают; ценен только новый источник или provenance
-  - 💡 Библиотека медиаматериалов с поиском и загрузкой, работающая через API Pexels. Закрывает потребность в адаптерах легального stock-видео с метаданными. Интеграция имеет смысл только при поиске новых источников стоков.
-  - 📄 A fast, modern stock media library for browsing, searching and downloading free photos and videos, powered by the Pexels API.
-- **janarmel23-gif/fluxcut-studio** ⭐1 [video]
-  - https://github.com/janarmel23-gif/fluxcut-studio
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `timeline_review` (priority 9): Компактное timeline/transcript-представление для дешёвого ревью режиссуры без передачи видео целиком в LLM.
-  - 🔎 evidence: query matched: transcript based video editing
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — WhisperX и EDL уже есть; ценен только компактный review surface
-  - 💡 Браузерный AI-редактор видео с автонарезкой под хайлайты и редактированием по транскрипту. Закрывает потребность в интерфейсе ревью без передачи видео в LLM. Полезен как поверхностный инструмент при наличии готовых EDL.
-  - 📄 Browser-based AI video editor for tutorials and gaming: highlights, Shorts, auto-zoom, transcript editing, Smart Director. No build step, runs on GitHub Pages.
-- **xuyewild/cineprompt-lab** ⭐0 [craft]
-  - https://github.com/xuyewild/cineprompt-lab
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: camera movement prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Симулятор движений камеры кинорежиссера и генератор промптов для различных нейросетей. Покрывает потребность в управляемых операторских словарях для i2v. Интеграция оправдана исключительно ради новых проверенных шаблонов запросов.
-  - 📄 Free AI Film Director's Camera Movement Simulator, Multi-Model Prompt Builder & Video Generation Cost Calculator (Kling, Runway, Veo, Hailuo, Jimeng)
-- **RaoYasir8/prompt2video-ai** ⭐0 [source]
-  - https://github.com/RaoYasir8/prompt2video-ai
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `stock_source_adapters` (priority 7): Надёжные headless-адаптеры легального stock-видео с лицензией, retry и метаданными происхождения.
-  - 🔎 evidence: query matched: stock video api
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — Coverr/Pexels/Wikimedia уже работают; ценен только новый источник или provenance
-  - 💡 Генератор видео на базе RAG, собирающий скрипты, озвучку и визуальный ряд в итоговый MP4. Закрывает потребность в надежных адаптерах для получения видеоконтента. Интеграция избыточна при работающих Coverr и Pexels.
-  - 📄 RAG-powered text-to-video generator: turns a topic into a grounded script with LangChain, adds AI voiceover (ElevenLabs / Edge TTS) and stock or AI visuals, and
-- **artdoesstuff/MASL** ⭐1 [video]
-  - https://github.com/artdoesstuff/MASL
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `render_reproducibility` (priority 6): Усиление воспроизводимости CPU/GitHub Actions рендера: manifests, hashes, resumable chunks и проверяемые receipts.
-  - 🔎 evidence: query matched: deterministic video render
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — chunk cache и Video Receipt частично внедрены; нужен конкретный незакрытый guardrail
-  - 💡 Язык скриптинга детерминированной моушн-графики для музыкальных клипов с хуками под биты. Закрывает потребность в воспроизводимости рендеринга на GitHub Actions. Интеграция спорна из-за частичного дублирования имеющегося кэша.
-  - 📄 MASL is a deterministic motion-graphics scripting language designed for music videos, kinetic typography, and procedural 2D/2.5D animation. Scripts render throu
-- **ahliweb/awvd** ⭐0 [video]
-  - https://github.com/ahliweb/awvd
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `render_reproducibility` (priority 6): Усиление воспроизводимости CPU/GitHub Actions рендера: manifests, hashes, resumable chunks и проверяемые receipts.
-  - 🔎 evidence: query matched: deterministic video render
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — chunk cache и Video Receipt частично внедрены; нужен конкретный незакрытый guardrail
-  - 💡 Детерминированный рендерер MP4-видео из веб-кода покадрово через Chromium и ffmpeg. Усиливает воспроизводимость рендеринга на CPU в окружении CI. Интеграция нецелесообразна из-за высокого риска дублирования текущего пайплайна.
-  - 📄 Renderer video MP4 deterministik dari kode web (HTML/CSS/JS) per nomor frame. Bun, Chromium headless, ffmpeg. Untuk manusia dan AI agent.
+# Repo Scout — 2026-12-08T21:46:57.309929
+Всего в шортлисте: 1
+- **nrgeek00/nrg-framerate-analyzer** ⭐0 [vision]
+  - https://github.com/nrgeek00/nrg-framerate-analyzer
+  - 🎯 gap `motion_continuity_qc` (priority 9): Детерминированный CPU-QC фризов, дубликатов кадров, оптических разрывов и непрерывности движения.
+  - 🔎 evidence: duplicate frame detection
+  - 🧩 integration cost: medium
+  - ♻ duplicate-risk: medium — scene-count QC существует, но не проверяет органичность моторики
+  - 💡 Этот репозиторий представляет собой нативный фильтр для OBS Studio, который измеряет реальный фреймрейт, время кадров и обнаруживает дубликаты. Он закрывает потребность в детерминированном контроле качества движения, проверяя плавность видеоряда на слаборазвитом локальном железе. Интеграция оправдана, так как существующие проверки сцен не умеют анализировать органичность моторики кадров на таком уровне.
+  - 📄 Native OBS Studio filter that measures the real frame rate and frame time of any video source - duplicate-frame detection, tear counter, FPS and frametime graph
