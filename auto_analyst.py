@@ -648,15 +648,12 @@ def analyze(ctx: dict, rubric: dict) -> dict:
     except Exception as exc:
         return {"_error": str(exc)[:500]}
     data = _extract_json(out)
-    worker = os.environ.get("ANALYST_TEXT_WORKER", "gemini").lower()
-    if not data and worker != "kimi":
-        # Второй дубль со строгим JSON: для exaone — тем же воркером, иначе openrouter.
-        log("  [analyze] JSON не распознан — строгий повтор")
+    if not data and os.environ.get("ANALYST_TEXT_WORKER", "gemini").lower() != "kimi":
+        # Второй дубль только на не-Kimi пути через openrouter: универсальная страховка
+        # от reasoning-моделей, обрезанных по max_tokens и «пустых» content.
+        log("  [analyze] JSON не распознан — строгий повтор через openrouter")
         try:
-            if worker.startswith("exaone"):
-                out = exaone_generate(prompt, strict=True)
-            else:
-                out = openrouter_generate(prompt, strict=True)
+            out = openrouter_generate(prompt, strict=True)
         except Exception as exc:
             return {"_error": f"повтор не помог: {str(exc)[:200]}; первый ответ: {out[:200]}"}
         data = _extract_json(out)
@@ -848,7 +845,7 @@ def route_of(a, score, rubric) -> str:
     return "SKIP (низкий скор)"
 
 
-def finalize(url, slug, ctx, a) -> dict:
+def finalize(url, slug, ctx, a, rubric) -> dict:
     analysis_failed = "_error" in a
     if analysis_failed:
         log(f"  ANALYSIS_ERR {url}: {a['_error'][:300]}")
@@ -918,7 +915,7 @@ def process(url, rubric) -> dict:
     log(f"▶ {url}  →  {slug}")
     ctx = fetch(url, WORKDIR / slug)
     a = analyze(ctx, rubric)
-    return finalize(url, slug, ctx, a)
+    return finalize(url, slug, ctx, a, rubric)
 
 
 # Junk/mirror/non-repo targets не переразбираем: это мусор скорости и внимания.
@@ -990,7 +987,7 @@ def process_targets_qwen4(targets: list[str], rubric: dict, timeout_min: int = 1
             log(f"  ANALYSIS_ERR {url}: {a['_error'][:200]}")
             degraded.append(url)
         try:
-            finalize(url, slug, ctx, a)
+            finalize(url, slug, ctx, a, rubric)
         except Exception as exc:
             failed.append(url)
             log(f"  ERR {url}: {type(exc).__name__}: {exc}")
