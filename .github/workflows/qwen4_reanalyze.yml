@@ -33,6 +33,14 @@ on:
         required: false
         type: boolean
         default: true
+      engine:
+        description: "Движок: exaone (кореец k-exaone_v2.5, API, быстро) | qwen4 (Kaggle)"
+        required: false
+        type: choice
+        options:
+          - exaone
+          - qwen4
+        default: exaone
       thread:
         description: "TG-тред разборов (1653=GROK SCOUT, 1699=REPO SCOUT; пусто=1653)"
         required: false
@@ -65,7 +73,7 @@ jobs:
           printf '[ydrive]\ntype = yandex\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' \
             "$YDRIVE_CLIENT_ID" "$YDRIVE_CLIENT_SECRET" "$YDRIVE_TOKEN" \
             > "$HOME/.config/rclone/rclone.conf"
-      - name: Reanalyze (Qwen4 batch on Kaggle GPU)
+      - name: Reanalyze (engine=${{ inputs.engine }})
         env:
           KAGGLE_USERNAME:     ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY:          ${{ secrets.KAGGLE_KEY }}
@@ -82,8 +90,15 @@ jobs:
           OPENROUTER_MODELS:   ${{ vars.OPENROUTER_MODELS || 'nvidia/nemotron-3-super-120b-a12b:free,openrouter/free' }}
           ANALYST_WEB:         ${{ vars.ANALYST_WEB || '1' }}
           Q4_GPU:              ${{ inputs.gpu && '1' || '0' }}
+          EXAONE_API_KEY:      ${{ secrets.EXAONE_API_KEY }}
+          EXAONE_MODEL:        ${{ vars.EXAONE_MODEL || 'k-exaone_v2.5' }}
         run: |
-          ARGS=(--qwen4-batch --timeout-min "${{ inputs.timeout_min }}")
+          if [ "${{ inputs.engine }}" = "exaone" ]; then
+            export ANALYST_TEXT_WORKER=exaoneauto
+            ARGS=()
+          else
+            ARGS=(--qwen4-batch --timeout-min "${{ inputs.timeout_min }}")
+          fi
           if [ -n "${{ inputs.targets }}" ]; then ARGS+=(--targets "${{ inputs.targets }}"); fi
           if [ "${{ inputs.from_failed }}" = "true" ]; then ARGS+=(--from-failed); fi
           python3 auto_analyst.py "${ARGS[@]}"
@@ -96,4 +111,4 @@ jobs:
         run: python3 auto_analyst.py --rebuild-board
       - name: Report to memory_os feed
         if: always()
-        run: python3 memos_emit.py gh-ai qwen4_reanalyze ${{ job.status }} "kernel=qwen4-analyst"
+        run: python3 memos_emit.py gh-ai qwen4_reanalyze ${{ job.status }} "engine=${{ inputs.engine }}"

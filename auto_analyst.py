@@ -38,6 +38,7 @@ from pathlib import Path
 
 import urllib.request
 import urllib.parse
+import urllib.error
 
 try:
     import yaml
@@ -420,6 +421,52 @@ def gemini_generate(prompt: str, timeout: int = 420, strict: bool = False) -> st
     return (out.get("text") or "").strip()
 
 
+EXAONE_BASE = os.environ.get("EXAONE_BASE_URL", "https://api.exaone.ai/v1").rstrip("/")
+EXAONE_MODEL = os.environ.get("EXAONE_MODEL", "k-exaone_v2.5")
+EXAONE_MAX_TOKENS = int(os.environ.get("EXAONE_MAX_TOKENS", "4096"))
+
+
+def exaone_generate(prompt: str, timeout: int = 420, strict: bool = False) -> str:
+    """кореец = k-exaone_v2.5 (LG AI Research, OpenAI-compat). Reasoning-модель:
+    финальный текст в `content`, размышления в `reasoning_content` (нам не нужны).
+    Ретраит 429/5xx; при strict просит json_object (если формат не поддержан — без него)."""
+    key = os.environ.get("EXAONE_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("EXAONE_API_KEY не задан")
+    content = prompt + ("\n\nВАЖНО: ответь ТОЛЬКО одним JSON-объектом, без текста до/после."
+                        if strict else "")
+    body = {"model": EXAONE_MODEL, "messages": [{"role": "user", "content": content}],
+            "max_tokens": EXAONE_MAX_TOKENS, "temperature": 0.2}
+    if strict:
+        body["response_format"] = {"type": "json_object"}
+    last = ""
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(
+                EXAONE_BASE + "/chat/completions", data=json.dumps(body).encode(),
+                headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                j = json.loads(r.read())
+            ch = (j.get("choices") or [{}])[0]
+            return ((ch.get("message") or {}).get("content") or "").strip()
+        except urllib.error.HTTPError as e:
+            code = e.code
+            txt = e.read().decode("utf-8", "replace")[:300]
+            last = f"{code}: {txt}"
+            if code in (400, 422) and "response_format" in body:
+                body.pop("response_format", None)  # формат не поддержан — повтор без него
+                continue
+            if code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(3 * (attempt + 1)); continue
+            raise RuntimeError(f"exaone HTTP {code}: {txt[:200]}")
+        except Exception as e:
+            last = str(e)
+            if attempt < 3:
+                time.sleep(2 * (attempt + 1)); continue
+            raise RuntimeError(f"exaone err: {last[:200]}")
+    raise RuntimeError(f"exaone не ответил: {last[:200]}")
+
+
 def text_generate(prompt: str, timeout: int = 420) -> str:
     """Единая точка генерации текста. ANALYST_TEXT_WORKER: gemini | openrouter (default) | auto. kimi исключён.
 
@@ -433,12 +480,16 @@ def text_generate(prompt: str, timeout: int = 420) -> str:
     order = {"gemini": ["gemini"], "openrouter": ["openrouter"],
              "auto": ["gemini", "openrouter"],
              "qwen4": ["qwen4"],
-             "qwen4auto": ["qwen4", "gemini", "openrouter"]}.get(worker, [worker])
+             "qwen4auto": ["qwen4", "gemini", "openrouter"],
+             "exaone": ["exaone"],
+             "exaoneauto": ["exaone", "gemini", "openrouter"]}.get(worker, [worker])
     errors = []
     for name in order:
         try:
             if name == "gemini":
                 text = gemini_generate(prompt, timeout, strict=len(order) > 1)
+            elif name == "exaone":
+                text = exaone_generate(prompt, timeout, strict=len(order) > 1)
             elif name == "qwen4":
                 text = qwen4_generate(prompt)
             else:
@@ -597,12 +648,15 @@ def analyze(ctx: dict, rubric: dict) -> dict:
     except Exception as exc:
         return {"_error": str(exc)[:500]}
     data = _extract_json(out)
-    if not data and os.environ.get("ANALYST_TEXT_WORKER", "gemini").lower() != "kimi":
-        # Второй дубль только на не-Kimi пути: дешёвая страховка от reasoning-моделей
-        # и обрезанных по max_tokens ответов.
-        log("  [analyze] JSON не распознан — повтор с json_object и строгим форматом")
+    worker = os.environ.get("ANALYST_TEXT_WORKER", "gemini").lower()
+    if not data and worker != "kimi":
+        # Второй дубль со строгим JSON: для exaone — тем же воркером, иначе openrouter.
+        log("  [analyze] JSON не распознан — строгий повтор")
         try:
-            out = openrouter_generate(prompt, strict=True)
+            if worker.startswith("exaone"):
+                out = exaone_generate(prompt, strict=True)
+            else:
+                out = openrouter_generate(prompt, strict=True)
         except Exception as exc:
             return {"_error": f"повтор не помог: {str(exc)[:200]}; первый ответ: {out[:200]}"}
         data = _extract_json(out)
