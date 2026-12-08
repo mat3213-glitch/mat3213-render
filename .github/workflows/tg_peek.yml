@@ -1,0 +1,54 @@
+name: tg peek (cloud read of pending updates)
+
+# Одноразовое облачное чтение последнего сообщения темы из Telegram.
+# Бук не может достучаться до воркера (SNI *.workers.dev), облачный раннер — может.
+# getUpdates зовётся с offset=0 (peek, очередь бота не перехватывается).
+# Текст сообщения НЕ печатается в логи (публичный репо) — только метаданные;
+# тело уходит на ЯД: cloud_io/<дата>/tg_peek/. Локально читается `rclone cat`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      thread:
+        description: "ID темы (по умолчанию 5 = фактори)"
+        required: false
+        default: "5"
+      chat:
+        description: "ID чата (по умолчанию фактори -1003946370426)"
+        required: false
+        default: "-1003946370426"
+
+permissions:
+  contents: read
+
+jobs:
+  peek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # was v4
+      - name: Install rclone
+        run: sudo apt-get update -qq && sudo apt-get install -y --fix-missing rclone
+      - name: Configure rclone ydrive
+        env:
+          YDRIVE_CLIENT_ID:     ${{ secrets.YDRIVE_CLIENT_ID }}
+          YDRIVE_CLIENT_SECRET: ${{ secrets.YDRIVE_CLIENT_SECRET }}
+          YDRIVE_TOKEN:         ${{ secrets.YDRIVE_TOKEN }}
+        run: |
+          mkdir -p "$HOME/.config/rclone"
+          printf '[ydrive]\ntype = yandex\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' \
+            "$YDRIVE_CLIENT_ID" "$YDRIVE_CLIENT_SECRET" "$YDRIVE_TOKEN" \
+            > "$HOME/.config/rclone/rclone.conf"
+      - name: Peek pending updates
+        env:
+          CLOUDFLARE_WORKER:  ${{ secrets.CLOUDFLARE_WORKER }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          WORKER_SECRET:      ${{ secrets.WORKER_SECRET }}
+        run: python3 tg_peek.py --chat "${{ inputs.chat }}" --thread "${{ inputs.thread }}" --outdir tg_peek_out
+      - name: Upload result to Yandex Disk
+        if: always()
+        run: |
+          DEST="ydrive:Content factory/cloud_io/$(date -u +%F)/tg_peek"
+          echo "dest: $DEST"
+          rclone copy tg_peek_out "$DEST" --no-traverse 2>&1 | tail -5
+          rclone lsl "$DEST" 2>&1 | tail -10 || true
