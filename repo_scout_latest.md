@@ -1,10 +1,38 @@
-# Repo Scout — 2026-12-08T21:46:57.309929
-Всего в шортлисте: 1
-- **nrgeek00/nrg-framerate-analyzer** ⭐0 [vision]
-  - https://github.com/nrgeek00/nrg-framerate-analyzer
+# Repo Scout — 2026-12-10T00:37:15.958698
+Всего в шортлисте: 4
+- **Onirez/frame** ⭐0 [vision]
+  - https://github.com/Onirez/frame
+  - ⚠️ fallback: query-grounded
   - 🎯 gap `motion_continuity_qc` (priority 9): Детерминированный CPU-QC фризов, дубликатов кадров, оптических разрывов и непрерывности движения.
-  - 🔎 evidence: duplicate frame detection
+  - 🔎 evidence: query matched: duplicate frame detection video
   - 🧩 integration cost: medium
-  - ♻ duplicate-risk: medium — scene-count QC существует, но не проверяет органичность моторики
-  - 💡 Этот репозиторий представляет собой нативный фильтр для OBS Studio, который измеряет реальный фреймрейт, время кадров и обнаруживает дубликаты. Он закрывает потребность в детерминированном контроле качества движения, проверяя плавность видеоряда на слаборазвитом локальном железе. Интеграция оправдана, так как существующие проверки сцен не умеют анализировать органичность моторики кадров на таком уровне.
-  - 📄 Native OBS Studio filter that measures the real frame rate and frame time of any video source - duplicate-frame detection, tear counter, FPS and frametime graph
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — scene-count QC существует, но не проверяет органичность моторики
+  - 💡 Инструмент для скачивания медиафайлов с функциями обнаружения дубликатов и очереди. Закрывает потребность в проверке непрерывности движения и дубликатов кадров, но интеграция избыточна из-за высокого риска дублирования уже имеющегося функционала контроля качества.
+  - 📄 Free self-hosted Twitter / X media downloader: grab original-quality photos & videos from a tweet or a whole profile, with queue, duplicate & similar-media dete
+- **Omadzelevan/MP3-Downloader** ⭐0 [source]
+  - https://github.com/Omadzelevan/MP3-Downloader
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `stock_source_adapters` (priority 7): Надёжные headless-адаптеры легального stock-видео с лицензией, retry и метаданными происхождения.
+  - 🔎 evidence: query matched: creative commons video downloader
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — Coverr/Pexels/Wikimedia уже работают; ценен только новый источник или provenance
+  - 💡 Сервис для загрузки аудио по лицензии Creative Commons с YouTube. Частично закрывает нехватку адаптеров стокового контента, однако ценность интеграции низка, так как аналогичные источники уже подключены, а риск дублирования высокий.
+  - 📄 A self-hosted MP3 and M4A downloader for Creative Commons and authorized YouTube videos
+- **jpeckenpaugh/chtbx-livive-net** ⭐1 [video]
+  - https://github.com/jpeckenpaugh/chtbx-livive-net
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `render_reproducibility` (priority 6): Усиление воспроизводимости CPU/GitHub Actions рендера: manifests, hashes, resumable chunks и проверяемые receipts.
+  - 🔎 evidence: query matched: render manifest ffmpeg
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — chunk cache и Video Receipt частично внедрены; нужен конкретный незакрытый guardrail
+  - 💡 Репозиторий для клонирования голоса и пакетного рендеринга аудио с нормализацией громкости. Пытается закрыть задачу воспроизводимости рендеринга через манифесты, но интеграция неоправданна из-за несоответствия профилю проекта и высокого риска дублирования.
+  - 📄 Zero-shot voice cloning with Chatterbox TTS: clone a voice from a 3–10 s reference clip, synthesize arbitrary text, and batch-render phrase or sentence-span man
+- **DannyLoyal/code-history-video** ⭐0 [video]
+  - https://github.com/DannyLoyal/code-history-video
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `render_reproducibility` (priority 6): Усиление воспроизводимости CPU/GitHub Actions рендера: manifests, hashes, resumable chunks и проверяемые receipts.
+  - 🔎 evidence: query matched: deterministic video render
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — chunk cache и Video Receipt частично внедрены; нужен конкретный незакрытый guardrail
+  - 💡 Агент для детерминированного программного создания видео с контролем качества и рендером. Обеспечивает воспроизводимость рендеринга для GitHub Actions, но интеграция нецелесообразна из-за высокой вероятности дублирования уже решенных задач кэширования.
+  - 📄 Deterministic programmatic history & alternate-history video production Agent Skill (Remotion 4 / Canvas 2D / MapLibre GL + quantitative QA gates + CDP renderer
