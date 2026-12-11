@@ -2,60 +2,61 @@
   "verdicts": [
     {
       "name": "scout_neutral_mid_muted",
-      "keep": true,
-      "score": 8.0,
-      "votes": "1/1",
-      "status": "принят",
-      "reason": "Холодный teal, приглушённый, соответствует бренду"
+      "keep": false,
+      "score": 4.0,
+      "votes": "1/2",
+      "status": "спорный",
+      "reason": "Слишком яркий и тёплый."
     },
     {
       "name": "scout_neutral_night_muted",
       "keep": true,
       "score": 8.0,
-      "votes": "1/1",
+      "votes": "2/2",
       "status": "принят",
-      "reason": "Темный, холодный, muted, визуально согласован"
+      "reason": "Холодный, близкий к deep teal."
     },
     {
       "name": "scout_neutral_bright_muted",
       "keep": false,
-      "score": 4.0,
-      "votes": "0/1",
+      "score": 2.5,
+      "votes": "0/2",
       "status": "отклонён",
-      "reason": "Слишком яркий, нарушает мрачную атмосферу"
+      "reason": "Слишком тёплый и яркий."
     },
     {
       "name": "scout_neutral_night_soft",
-      "keep": true,
-      "score": 9.0,
-      "votes": "1/1",
-      "status": "принят",
-      "reason": "Мягкий свет, холодный оттенок, идеален"
+      "keep": false,
+      "score": 5.0,
+      "votes": "1/2",
+      "status": "спорный",
+      "reason": "Холодный, но не идеально под deep teal."
     },
     {
       "name": "scout_neutral_night_soft_2",
-      "keep": true,
-      "score": 9.0,
-      "votes": "1/1",
-      "status": "принят",
-      "reason": "Похож на предыдущий, сохраняет холодный teal"
+      "keep": false,
+      "score": 2.0,
+      "votes": "0/2",
+      "status": "отклонён",
+      "reason": "Слишком тёплый и мягкий."
     },
     {
       "name": "scout_green_mid_soft",
       "keep": false,
-      "score": 5.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Зелёный оттенок отклоняется от deep teal"
+      "score": 6.0,
+      "votes": "1/2",
+      "status": "спорный",
+      "reason": "Холодный, близкий к deep teal, с приятным сдвигом."
     }
   ],
   "recommend_merge": [
-    "scout_neutral_mid_muted",
-    "scout_neutral_night_muted",
-    "scout_neutral_night_soft",
-    "scout_neutral_night_soft_2"
+    "scout_neutral_night_muted"
   ],
-  "disputed": [],
-  "_generated": "2026-12-10",
-  "_judge": "gh-vision-ensemble(1/5)"
+  "disputed": [
+    "scout_neutral_mid_muted",
+    "scout_neutral_night_soft",
+    "scout_green_mid_soft"
+  ],
+  "_generated": "2026-12-11",
+  "_judge": "gh-vision-ensemble(2/5)"
 }
