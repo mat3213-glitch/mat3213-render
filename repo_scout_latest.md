@@ -1,74 +1,10 @@
-# Repo Scout — 2026-12-13T01:49:37.120694
-Всего в шортлисте: 8
-- **BeatAPI/awesome-3d-prompts** ⭐57 [craft]
-  - https://github.com/BeatAPI/awesome-3d-prompts
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: cinematography prompt
+# Repo Scout — 2026-12-14T01:34:59.736881
+Всего в шортлисте: 1
+- **aliyalcinkaya/studio-local** ⭐0 [video]
+  - https://github.com/aliyalcinkaya/studio-local
+  - 🎯 gap `timeline_review` (priority 9): Компактное timeline/transcript-представление для дешёвого ревью режиссуры без передачи видео целиком в LLM.
+  - 🔎 evidence: waveform timeline
   - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Предоставляет коллекцию операторских промптов и схем для кинематографичных 3D-сцен. Закрывает потребность в словарях для управления i2v-моторикой в облачных генераторах. Интеграция имеет высокий риск дублирования, так как базовые файлы движений уже есть, брать стоит только уникальные формулировки.
-  - 📄 306 source-backed 3D prompts, interactive demos and GPT-6.3 Astra Persistent Mode blueprints for Blender and Three.js cinematics.
-- **betvanshabnam-sudo/Stay-hotel-booking-** ⭐0 [source]
-  - https://github.com/betvanshabnam-sudo/Stay-hotel-booking-
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `stock_source_adapters` (priority 7): Надёжные headless-адаптеры легального stock-видео с лицензией, retry и метаданными происхождения.
-  - 🔎 evidence: query matched: stock video api
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — Coverr/Pexels/Wikimedia уже работают; ценен только новый источник или provenance
-  - 💡 Содержит спецификации и примеры для работы с медиаконтентом. Закрывает потребность в надежных адаптерах для получения стоковых видео с метаданными. Интеграция избыточна при работающих Coverr и Pexels, ценность представляют только новые источники.
-  - 📄 # STAY — Build Prompt (calibrated version)  Use this prompt with any AI builder or hand it to a developer. Attach `video/stay-web-810x1440.mp4` (or your origina
-- **Legend101Zz/El-Video** ⭐1 [video]
-  - https://github.com/Legend101Zz/El-Video
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `render_reproducibility` (priority 6): Усиление воспроизводимости CPU/GitHub Actions рендера: manifests, hashes, resumable chunks и проверяемые receipts.
-  - 🔎 evidence: query matched: deterministic video render
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — chunk cache и Video Receipt частично внедрены; нужен конкретный незакрытый guardrail
-  - 💡 Превращает видео в текстовый индекс по кадрам с последующим детерминированным рендером через ffmpeg. Усиливает воспроизводимость рендеринга на GitHub Actions за счет валидации и структуры. Интеграция оправдана частично, так как кэш чанков уже внедрен, полезен лишь точечный перенос защитных механизмов.
-  - 📄 Turn a video into a searchable shot-level text index, let an agent emit a typed edit-plan, then re-render deterministically with ffmpeg behind brand-safe and fa
-- **BeatAPI/awesome-gpt-6-3-astra-prompts** ⭐1 [craft]
-  - https://github.com/BeatAPI/awesome-gpt-6-3-astra-prompts
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: cinematography prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Содержит структурированные промпты для аудио, видео и 3D-графики. Закрывает потребность в готовых операторских контрактах для облачных генераторов видео. Риск дублирования высокий из-за наличия собственных заготовок, использовать можно только новые проверенные шаблоны.
-  - 📄 148 curated GPT-6.3 Astra prompt records (139 community and official cases + 9 engineering blueprints) for Blender 3D, WebGL games, native audio/video, Persiste
-- **ideamans/pixabay-cli** ⭐0 [source]
-  - https://github.com/ideamans/pixabay-cli
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `stock_source_adapters` (priority 7): Надёжные headless-адаптеры легального stock-видео с лицензией, retry и метаданными происхождения.
-  - 🔎 evidence: query matched: stock video api
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — Coverr/Pexels/Wikimedia уже работают; ценен только новый источник или provenance
-  - 💡 Предоставляет консольную утилиту для поиска и скачивания бесплатных фото, иллюстраций и видео с Pixabay через API. Закрывает потребность в headless-адаптерах легального контента с метаданными. Полезен как дополнительный источник стоков при минимальных затратах на внедрение.
-  - 📄 Pixabay API CLI for AI agents: search free stock photos, illustrations and videos, review them as a contact sheet, download with credit sidecars
-- **PreetJM/deterministic-3d-render-pipeline** ⭐0 [video]
-  - https://github.com/PreetJM/deterministic-3d-render-pipeline
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `render_reproducibility` (priority 6): Усиление воспроизводимости CPU/GitHub Actions рендера: manifests, hashes, resumable chunks и проверяемые receipts.
-  - 🔎 evidence: query matched: deterministic video render
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — chunk cache и Video Receipt частично внедрены; нужен конкретный незакрытый guardrail
-  - 💡 Реализует полный цикл автоматизации создания и публикации 3D-видео через GitHub Actions и внешние сервисы. Закрывает потребность в воспроизводимости пайплайна и манифестах рендеринга. Интеграция несет риск дублирования, так как логика сборки уже частично написана.
-  - 📄 End-to-end unattended 3D video automation pipeline using Oracle Cloud, Google Antigravity (Gemini AI Pro), FFmpeg, Google Drive, YouTube Private Upload, and mul
-- **Reyeon/aiinfo** ⭐0 [craft]
-  - https://github.com/Reyeon/aiinfo
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: camera movement prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Представляет собой интерактивный атлас движений камеры и видеопромптов. Закрывает потребность проекта в точных операторских словарях для управления генерацией кадров. Имеет высокий риск дублирования с уже имеющимися словарями движений.
-  - 📄 Interactive 3D camera movement atlas and video prompts
-- **CVPaul/filmcore** ⭐0 [video]
-  - https://github.com/CVPaul/filmcore
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `render_reproducibility` (priority 6): Усиление воспроизводимости CPU/GitHub Actions рендера: manifests, hashes, resumable chunks и проверяемые receipts.
-  - 🔎 evidence: query matched: deterministic video render
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — chunk cache и Video Receipt частично внедрены; нужен конкретный незакрытый guardrail
-  - 💡 Позволяет рендерить кадры программно в PNG без использования тяжелых видеомоделей и GPU. Закрывает потребность в детерминированном формировании визуального ряда на слабых CPU-мощностях. Интеграция избыточна, так как генерация артов уже делегирована другим облачным инструментам.
-  - 📄 Filmcore (??) - a film frame renderer for AI agents. Model in code, light in code, render deterministic PNGs: no GPU, no video model, no stock footage.
+  - ♻ duplicate-risk: medium — WhisperX и EDL уже есть; ценен только компактный review surface
+  - 💡 Предоставляет локальный видеоредактор с таймлайном и отображением аудиоволны для визуальной проверки нарезки. Закрывает потребность в компактном интерфейсе для ревью режиссуры без передачи тяжёлого видео в LLM. Интеграция оправдана, так как даёт готовый инструмент ревью при низких затратах, несмотря на наличие других утилит.
+  - 📄 A local music video editor with a waveform timeline, storyboard, beat markers, subtitles and MP4 or Blender export.
