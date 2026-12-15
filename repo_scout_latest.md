@@ -1,10 +1,10 @@
-# Repo Scout — 2026-12-14T01:34:59.736881
+# Repo Scout — 2026-12-15T07:22:47.712309
 Всего в шортлисте: 1
-- **aliyalcinkaya/studio-local** ⭐0 [video]
-  - https://github.com/aliyalcinkaya/studio-local
-  - 🎯 gap `timeline_review` (priority 9): Компактное timeline/transcript-представление для дешёвого ревью режиссуры без передачи видео целиком в LLM.
-  - 🔎 evidence: waveform timeline
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: medium — WhisperX и EDL уже есть; ценен только компактный review surface
-  - 💡 Предоставляет локальный видеоредактор с таймлайном и отображением аудиоволны для визуальной проверки нарезки. Закрывает потребность в компактном интерфейсе для ревью режиссуры без передачи тяжёлого видео в LLM. Интеграция оправдана, так как даёт готовый инструмент ревью при низких затратах, несмотря на наличие других утилит.
-  - 📄 A local music video editor with a waveform timeline, storyboard, beat markers, subtitles and MP4 or Blender export.
+- **s6600010/ai-clip-qc** ⭐0 [vision]
+  - https://github.com/s6600010/ai-clip-qc
+  - 🎯 gap `motion_continuity_qc` (priority 9): Детерминированный CPU-QC фризов, дубликатов кадров, оптических разрывов и непрерывности движения.
+  - 🔎 evidence: freeze detection
+  - 🧩 integration cost: medium
+  - ♻ duplicate-risk: medium — scene-count QC существует, но не проверяет органичность моторики
+  - 💡 Инструмент проверяет ИИ-видео перед публикацией: ищет зависшие кадры, черные экраны, тишину и создает контактные листы. Он закрывает нехватку проверки плавности движения и фризов на легком железе через GitHub Actions. Интеграция оправдана, так как готовых легких CPU-решений для контроля качества видео у вас пока нет.
+  - 📄 Pre-publish QC for AI-generated short videos: frame contact sheets, per-window audio levels, silence gaps, black/freeze detection
