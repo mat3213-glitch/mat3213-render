@@ -3,55 +3,58 @@
     {
       "name": "scout_neutral_mid_muted",
       "keep": false,
-      "score": 0.0,
+      "score": 4.5,
       "votes": "0/2",
       "status": "отклонён",
-      "reason": "Холодный, но не deep teal, а также не чистый. Световой акцент мягкий, но не соот"
+      "reason": "Неприятная серая дымка, тени не очень глубокие"
     },
     {
       "name": "scout_neutral_night_muted",
       "keep": false,
-      "score": 8.0,
+      "score": 5.5,
       "votes": "1/2",
       "status": "спорный",
-      "reason": "Правильный cold teal, дымка холодная, световой акцент соответствует cold teal."
+      "reason": "Слишком тёмная, тени не видны"
     },
     {
       "name": "scout_neutral_bright_muted",
       "keep": false,
-      "score": 0.0,
+      "score": 3.0,
       "votes": "0/2",
       "status": "отклонён",
-      "reason": "Световой акцент не cold teal, а также не чистый."
+      "reason": "Свет слишком яркий, дымка не видна"
     },
     {
       "name": "scout_neutral_night_soft",
       "keep": false,
-      "score": 0.0,
-      "votes": "0/2",
-      "status": "отклонён",
-      "reason": "Холодный, но не deep teal, а также не чистый. Световой акцент мягкий, но не соот"
+      "score": 4.0,
+      "votes": "1/2",
+      "status": "спорный",
+      "reason": "Слишком тёмная, тени не видны"
     },
     {
       "name": "scout_neutral_night_soft_2",
       "keep": false,
-      "score": 0.0,
-      "votes": "0/2",
-      "status": "отклонён",
-      "reason": "Холодный, но не deep teal, а также не чистый. Световой акцент мягкий, но не соот"
+      "score": 4.0,
+      "votes": "1/2",
+      "status": "спорный",
+      "reason": "Слишком тёмная, тени не видны"
     },
     {
       "name": "scout_green_mid_soft",
       "keep": false,
-      "score": 0.0,
-      "votes": "0/2",
-      "status": "отклонён",
-      "reason": "Световой акцент не cold teal, а также не чистый."
+      "score": 5.5,
+      "votes": "1/2",
+      "status": "спорный",
+      "reason": "Хорошая дымка, тени глубокие, холодный teal"
     }
   ],
   "recommend_merge": [],
   "disputed": [
-    "scout_neutral_night_muted"
+    "scout_neutral_night_muted",
+    "scout_neutral_night_soft",
+    "scout_neutral_night_soft_2",
+    "scout_green_mid_soft"
   ],
   "_generated": "2026-12-16",
   "_judge": "gh-vision-ensemble(2/5)"
