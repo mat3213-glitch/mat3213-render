@@ -1,10 +1,10 @@
-# Repo Scout — 2026-12-15T07:22:47.712309
+# Repo Scout — 2026-12-16T04:40:12.393997
 Всего в шортлисте: 1
-- **s6600010/ai-clip-qc** ⭐0 [vision]
-  - https://github.com/s6600010/ai-clip-qc
-  - 🎯 gap `motion_continuity_qc` (priority 9): Детерминированный CPU-QC фризов, дубликатов кадров, оптических разрывов и непрерывности движения.
-  - 🔎 evidence: freeze detection
-  - 🧩 integration cost: medium
-  - ♻ duplicate-risk: medium — scene-count QC существует, но не проверяет органичность моторики
-  - 💡 Инструмент проверяет ИИ-видео перед публикацией: ищет зависшие кадры, черные экраны, тишину и создает контактные листы. Он закрывает нехватку проверки плавности движения и фризов на легком железе через GitHub Actions. Интеграция оправдана, так как готовых легких CPU-решений для контроля качества видео у вас пока нет.
-  - 📄 Pre-publish QC for AI-generated short videos: frame contact sheets, per-window audio levels, silence gaps, black/freeze detection
+- **Observer-L/seedance-prompt-skill** ⭐0 [craft]
+  - https://github.com/Observer-L/seedance-prompt-skill
+  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
+  - 🔎 evidence: cinematography prompt
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
+  - 💡 Репозиторий добавляет модульный набор промптов для облачных видеогенераторов, включая оптику камер и киноэстетику. Он закрывает нехватку проверяемых операторских словарей для управляемой генерации видео. Интеграция оправдана только точечным заимствованием новых формулировок, так как базовые генераторы и схемы промптов уже реализованы в проекте.
+  - 📄 Modular 4-Skill suite for Seedance 2.0/2.5 (即梦): structured video prompt orchestration, camera/POV optics, lighting & exposure, and director aesthetics.
