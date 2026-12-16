@@ -1,10 +1,74 @@
-# Repo Scout — 2026-12-16T04:40:12.393997
-Всего в шортлисте: 1
-- **Observer-L/seedance-prompt-skill** ⭐0 [craft]
-  - https://github.com/Observer-L/seedance-prompt-skill
+# Repo Scout — 2026-12-16T19:47:44.045936
+Всего в шортлисте: 8
+- **Shoukhin777/unlimitedbd-video-quality-inspector** ⭐0 [vision]
+  - https://github.com/Shoukhin777/unlimitedbd-video-quality-inspector
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `motion_continuity_qc` (priority 9): Детерминированный CPU-QC фризов, дубликатов кадров, оптических разрывов и непрерывности движения.
+  - 🔎 evidence: query matched: freeze detection video
+  - 🧩 integration cost: medium
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — scene-count QC существует, но не проверяет органичность моторики
+  - 💡 Инструмент выполняет детекцию фризов и пауз через FFprobe и FFmpeg на уровне метаданных. Закрывает потребность в CPU-контроле качества видео и разрывов движения. Интеграция имеет средний риск дублирования, так как базовая проверка сцен уже есть, но полезна для отсеивания дефектных роликов.
+  - 📄 Inspect local MP4/MOV media using bounded FFprobe metadata and FFmpeg freeze/silence detection, reporting review candidates rather than treating creative stilln
+- **amir-qayyum-khan/cinema-skill** ⭐0 [craft]
+  - https://github.com/amir-qayyum-khan/cinema-skill
+  - ⚠️ fallback: query-grounded
   - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: cinematography prompt
+  - 🔎 evidence: query matched: cinematography prompt
   - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Репозиторий добавляет модульный набор промптов для облачных видеогенераторов, включая оптику камер и киноэстетику. Он закрывает нехватку проверяемых операторских словарей для управляемой генерации видео. Интеграция оправдана только точечным заимствованием новых формулировок, так как базовые генераторы и схемы промптов уже реализованы в проекте.
-  - 📄 Modular 4-Skill suite for Seedance 2.0/2.5 (即梦): structured video prompt orchestration, camera/POV optics, lighting & exposure, and director aesthetics.
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
+  - 💡 Предоставляет каталог операторских техник и промпты для облачных генераторов видео вроде Kling и Runway. Закрывает нехватку шаблонов для управления движением камеры в генеративном контенте. Интеграция рискованна из-за дублирования с уже имеющимися схемами, поэтому стоит брать только уникальные формулировки.
+  - 📄 Cinematography catalogue and /cinema skill for writing, planning and auditing AI video prompts for Kling, Google Flow and Runway.
+- **2313623432/life-instance-video-studio-skill** ⭐0 [source]
+  - https://github.com/2313623432/life-instance-video-studio-skill
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `stock_source_adapters` (priority 7): Надёжные headless-адаптеры легального stock-видео с лицензией, retry и метаданными происхождения.
+  - 🔎 evidence: query matched: stock video api
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — Coverr/Pexels/Wikimedia уже работают; ценен только новый источник или provenance
+  - 💡 Набор скриптов для генерации коротких видео с использованием готовых шаблонов и API-fallback. Закрывает потребность в надежных источниках стоковые видео с метаданными. Интеграция имеет высокий риск дублирования, так как Pexels и Coverr уже подключены, ценен только новый источник.
+  - 📄 Antigravity out-of-the-box skill for minimalist white-faced cartoon Life Instance videos: editable script, 100% reused reference prompts, Google Flow MCP + stoc
+- **theMikudev/NinoCut** ⭐1 [video]
+  - https://github.com/theMikudev/NinoCut
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `render_reproducibility` (priority 6): Усиление воспроизводимости CPU/GitHub Actions рендера: manifests, hashes, resumable chunks и проверяемые receipts.
+  - 🔎 evidence: query matched: deterministic video render
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — chunk cache и Video Receipt частично внедрены; нужен конкретный незакрытый guardrail
+  - 💡 Консольный видеоредактор на Rust с поддержкой JSON CLI и детерминированного рендеринга. Усиливает воспроизводимость сборки видео на GitHub Actions через манифесты и чанки. Интеграция оправдана, несмотря на частичное наличие кэша, так как повышает надежность сборки на слабых серверах.
+  - 📄 Headless, deterministic AI-native video editor in Rust - JSON CLI, GPU renderer, native codecs, and agent skills.
+- **amir-qayyum-khan/cinema-guide** ⭐0 [craft]
+  - https://github.com/amir-qayyum-khan/cinema-guide
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
+  - 🔎 evidence: query matched: cinematography prompt
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
+  - 💡 Содержит 177 операторских приемов и готовых промптов для современных генераторов видео. Закрывает потребность в стандартизированных контрактах для управления камерой в ИИ-генерации. Полезен только точечным заимствованием новых терминов из-за высокого риска дублирования.
+  - 📄 177 cinematography techniques and copyable AI video prompts for Kling, Flow (Veo), and Runway.
+- **adisriv07/PixicaHub-Image-and-Video-Exploration-Using-Web-APIs** ⭐0 [source]
+  - https://github.com/adisriv07/PixicaHub-Image-and-Video-Exploration-Using-Web-APIs
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `stock_source_adapters` (priority 7): Надёжные headless-адаптеры легального stock-видео с лицензией, retry и метаданными происхождения.
+  - 🔎 evidence: query matched: stock video api
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — Coverr/Pexels/Wikimedia уже работают; ценен только новый источник или provenance
+  - 💡 React-приложение для поиска медиаконтента через официальные API Unsplash и Pexels. Помогает расширить базу стоковых источников для генерации клипов. Интеграция имеет высокий риск дублирования, так как аналогичные стоки уже задействованы в пайплайне.
+  - 📄 A React-based stock media search app for discovering and saving photos and videos using the Unsplash and Pexels APIs.
+- **EvolveCut/code2film** ⭐0 [video]
+  - https://github.com/EvolveCut/code2film
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `render_reproducibility` (priority 6): Усиление воспроизводимости CPU/GitHub Actions рендера: manifests, hashes, resumable chunks и проверяемые receipts.
+  - 🔎 evidence: query matched: deterministic video render
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — chunk cache и Video Receipt частично внедрены; нужен конкретный незакрытый guardrail
+  - 💡 Инструмент для детерминированного рендеринга 2D и 3D сцен на основе программного кода. Закрывает потребность в строгой воспроизводимости и проверке видео на GitHub Actions. Интеграция избыточна при работающем кэше, если не используются специфические функции генерации сцен.
+  - 📄 Deterministic video from code. Preview, check and render 2D and 3D scenes.
+- **tochman/tiny_teleprompt** ⭐0 [craft]
+  - https://github.com/tochman/tiny_teleprompt
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
+  - 🔎 evidence: query matched: camera movement prompt
+  - 🧩 integration cost: low
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
+  - 💡 Компактное приложение суфлера для экрана с поддержкой свободного движения. Ошибочно попало в выборку по запросу движений камеры, так как предназначено для текста, а не для видеопромптов. Интеграция полностью нецелесообразна из-за отсутствия нужного функционала.
+  - 📄 An application that opens up a small Tele prompt right on the camera on a Mac. Also allows for free movement on screen. 
