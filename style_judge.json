@@ -2,60 +2,61 @@
   "verdicts": [
     {
       "name": "scout_neutral_mid_muted",
-      "keep": false,
-      "score": 4.5,
-      "votes": "0/2",
-      "status": "отклонён",
-      "reason": "Неприятная серая дымка, тени не очень глубокие"
+      "keep": true,
+      "score": 8.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "холодный teal, мягкий, без тепла"
     },
     {
       "name": "scout_neutral_night_muted",
-      "keep": false,
-      "score": 5.5,
-      "votes": "1/2",
-      "status": "спорный",
-      "reason": "Слишком тёмная, тени не видны"
+      "keep": true,
+      "score": 8.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "глубокие тени, холодный оттенок, чистый"
     },
     {
       "name": "scout_neutral_bright_muted",
-      "keep": false,
-      "score": 3.0,
-      "votes": "0/2",
-      "status": "отклонён",
-      "reason": "Свет слишком яркий, дымка не видна"
+      "keep": true,
+      "score": 7.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "ярче, но всё равно холодный, без тепла"
     },
     {
       "name": "scout_neutral_night_soft",
-      "keep": false,
-      "score": 4.0,
-      "votes": "1/2",
-      "status": "спорный",
-      "reason": "Слишком тёмная, тени не видны"
+      "keep": true,
+      "score": 8.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "мягкие тени, холодный серый, чистый"
     },
     {
       "name": "scout_neutral_night_soft_2",
-      "keep": false,
-      "score": 4.0,
-      "votes": "1/2",
-      "status": "спорный",
-      "reason": "Слишком тёмная, тени не видны"
+      "keep": true,
+      "score": 8.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "похож на предыдущий, холодный, без тепла"
     },
     {
       "name": "scout_green_mid_soft",
       "keep": false,
-      "score": 5.5,
-      "votes": "1/2",
-      "status": "спорный",
-      "reason": "Хорошая дымка, тени глубокие, холодный teal"
+      "score": 5.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "зеленый оттенок, не deep teal"
     }
   ],
-  "recommend_merge": [],
-  "disputed": [
+  "recommend_merge": [
+    "scout_neutral_mid_muted",
     "scout_neutral_night_muted",
+    "scout_neutral_bright_muted",
     "scout_neutral_night_soft",
-    "scout_neutral_night_soft_2",
-    "scout_green_mid_soft"
+    "scout_neutral_night_soft_2"
   ],
-  "_generated": "2026-12-16",
-  "_judge": "gh-vision-ensemble(2/5)"
+  "disputed": [],
+  "_generated": "2026-12-17",
+  "_judge": "gh-vision-ensemble(1/5)"
 }
