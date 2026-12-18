@@ -1,10 +1,11 @@
-# Repo Scout — 2026-12-17T16:18:24.321428
+# Repo Scout — 2026-12-18T16:05:23.813040
 Всего в шортлисте: 1
-- **AhmadFarazKha/trailercut-ai** ⭐0 [video]
-  - https://github.com/AhmadFarazKha/trailercut-ai
-  - 🎯 gap `render_reproducibility` (priority 6): Усиление воспроизводимости CPU/GitHub Actions рендера: manifests, hashes, resumable chunks и проверяемые receipts.
-  - 🔎 evidence: render manifest
+- **PHPSmoker/Video-Director-MCP** ⭐0 [video]
+  - https://github.com/PHPSmoker/Video-Director-MCP
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `organic_transitions` (priority 10): Органичные стыки поверх уже работающего FFmpeg xfade без дешёвого цифрового glitch-визуала.
+  - 🔎 evidence: query matched: ffmpeg xfade transition
   - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — chunk cache и Video Receipt частично внедрены; нужен конкретный незакрытый guardrail
-  - 💡 Репозиторий генерирует манифесты рендеринга и управляет сборкой роликов на основе текстовых транскриптов и сегментов. Он частично закрывает потребность в воспроизводимости видео на GitHub Actions через структурированные инструкции для ffmpeg. Интеграция не оправдана из-за высокого риска дублирования уже имеющегося кэширования чанков.
-  - 📄 TrailerCut AI — transcript-driven trailer planning: hook-scored segment selection, five-beat trailer assembly, spoiler guard, EDL + ffmpeg render manifest + re-
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — базовые xfade и transition-router уже есть; нужен только новый органичный primitive
+  - 💡 Локальный MCP-сервер для пакетной нарезки видео и сборки комплиляций с переходами. Закрывает потребность в органичных стыках видеоряда через продвинутые переходы вместо базового ffmpeg xfade. Интеграция неоправданна из-за высокого риска дублирования уже имеющейся логики нарезки и слабого локального железа.
+  - 📄 Local MCP server & AI skill that lets AI agents watch video storyboards, detect highlights, batch-trim clips, and render compilations with xfade transitions, Im
