@@ -2,57 +2,62 @@
   "verdicts": [
     {
       "name": "scout_neutral_mid_muted",
-      "keep": false,
-      "score": 0.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Недостаточная глубина и холодность"
+      "keep": true,
+      "score": 7.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Нейтральный, приглушенный, но не мрачный, соответствует эстетике."
     },
     {
       "name": "scout_neutral_night_muted",
-      "keep": false,
-      "score": 0.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Недостаточная глубина и холодность"
-    },
-    {
-      "name": "scout_neutral_bright_muted",
-      "keep": false,
-      "score": 0.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Недостаточная глубина и холодность"
-    },
-    {
-      "name": "scout_neutral_night_soft",
-      "keep": false,
-      "score": 0.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Недостаточная глубина и холодность"
-    },
-    {
-      "name": "scout_neutral_night_soft_2",
-      "keep": false,
-      "score": 0.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Недостаточная глубина и холодность"
-    },
-    {
-      "name": "scout_green_mid_soft",
       "keep": true,
       "score": 8.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "Близкая к deep teal палитра и холодный тон"
+      "reason": "Темный, но не слишком мрачный, холодный."
+    },
+    {
+      "name": "scout_neutral_bright_muted",
+      "keep": true,
+      "score": 6.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Слишком яркий, но холодный."
+    },
+    {
+      "name": "scout_neutral_night_soft",
+      "keep": true,
+      "score": 7.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Нейтральный, мягкий, но не слишком мрачный."
+    },
+    {
+      "name": "scout_neutral_night_soft_2",
+      "keep": true,
+      "score": 8.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Темный, но не слишком мрачный, холодный."
+    },
+    {
+      "name": "scout_green_mid_soft",
+      "keep": true,
+      "score": 9.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Холодный, зеленоватый, но не слишком яркий."
     }
   ],
   "recommend_merge": [
+    "scout_neutral_mid_muted",
+    "scout_neutral_night_muted",
+    "scout_neutral_bright_muted",
+    "scout_neutral_night_soft",
+    "scout_neutral_night_soft_2",
     "scout_green_mid_soft"
   ],
   "disputed": [],
-  "_generated": "2026-12-18",
+  "_generated": "2026-12-19",
   "_judge": "gh-vision-ensemble(1/5)"
 }
