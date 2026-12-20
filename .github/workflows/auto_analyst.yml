@@ -1,10 +1,10 @@
 name: auto analyst (repo/site)
 
 # Автономная облачная система анализа-теста репо/сайтов по рубрике пользы.
-# Полностью в облаке (GH Actions), исполнитель — Kimi-чат на раннере (K2.5 через
-# stdlib urllib). [2026-07-27] переехал с mimo (снят free-тариф) на Qwen; [2026-10-06]
-# Qwen-текст заблокирован (токен отозван + WAF-капча) → Kimi, фолбэк OpenRouter
-# (ANALYST_TEXT_WORKER=gemini|openrouter|auto; kimi исключён). FAN-OUT через matrix, ПОСЛЕДОВАТЕЛЬНО (max-parallel 1:
+# Полностью в облаке (GH Actions). [2026-07-27] переехал с mimo (снят free-тариф) на Qwen;
+# [2026-10-06] Qwen-текст заблокирован → Kimi; [20.12.2026] основной мозг анализатора —
+# Agnes AI Hub (`agnes-3.0-flash`, OpenAI-compat, ключ AGNES_API_KEY), БЕЗ фолбэков.
+# ANALYST_TEXT_WORKER=agnes (дефолт; другие воркеры — только явным input/env). FAN-OUT через matrix, ПОСЛЕДОВАТЕЛЬНО (max-parallel 1:
 # один аккаунт воркера). Каждая цель → verified_tools/<slug>/ на ЯД + отчёт в TG-тред.
 # Финал «внедряем/нет» — за yaromat. Решения хранятся в ADOPTION_BOARD.md.
 #
@@ -27,7 +27,7 @@ on:
         required: false
         type: string
       text_worker:
-        description: "Текстовый воркер: gemini | openrouter (дефолт) | auto (gemini->openrouter); kimi исключён"
+        description: "Текстовый воркер: agnes (дефолт, без фолбэка) | gemini | openrouter | auto (gemini->openrouter); kimi исключён"
         required: false
         type: string
   schedule:
@@ -103,14 +103,15 @@ jobs:
           printf '[ydrive]\ntype = yandex\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' \
             "$YDRIVE_CLIENT_ID" "$YDRIVE_CLIENT_SECRET" "$YDRIVE_TOKEN" \
             > "$HOME/.config/rclone/rclone.conf"
-      - name: Setup text worker (Gemini, kimi excluded)
-        # kimi ИСКЛЮЧЁН. Движок: Gemini (GEMINI_API_KEY/_2/_3 + ротация при 429/403/5xx);
-        # фолбэк OpenRouter free-chain. Qwen/Mimo/Kimi-сессия больше не тянутся.
+      - name: Setup text worker (Agnes, no fallback)
+        # Основной и единственный мозг анализатора: Agnes AI Hub (`agnes-3.0-flash`,
+        # OpenAI-compat, ключ AGNES_API_KEY). Фолбэк не назначается: падение Agnes =
+        # fail-closed ANALYSIS_ERROR (красный ран), другие воркеры — только явным input.
         env:
-          ANALYST_TEXT_WORKER: ${{ vars.ANALYST_TEXT_WORKER || 'gemini' }}
+          ANALYST_TEXT_WORKER: ${{ vars.ANALYST_TEXT_WORKER || 'agnes' }}
         run: |
           set -e
-          echo "text worker: ${{ vars.ANALYST_TEXT_WORKER || 'gemini' }} (kimi excluded)"
+          echo "text worker: ${{ vars.ANALYST_TEXT_WORKER || 'agnes' }} (no fallback)"
       - name: Analyze target
         env:
           CLOUDFLARE_WORKER:   ${{ secrets.CLOUDFLARE_WORKER }}
@@ -118,12 +119,16 @@ jobs:
           SCOUT_CHAT_ID:       ${{ secrets.SCOUT_CHAT_ID }}
           GITHUB_TOKEN:        ${{ secrets.GITHUB_TOKEN }}
           SCOUT_THREAD:        ${{ inputs.thread }}
+          AGNES_API_KEY:       ${{ secrets.AGNES_API_KEY }}
+          AGNES_BASE_URL:      ${{ vars.AGNES_BASE_URL || 'https://apihub.agnes-ai.com/v1' }}
+          AGNES_MODEL:         ${{ vars.AGNES_MODEL || 'agnes-3.0-flash' }}
+          AGNES_MAX_TOKENS:    ${{ vars.AGNES_MAX_TOKENS || '4096' }}
           GEMINI_API_KEY:      ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2:    ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3:    ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_MODEL:        ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
           ANALYST_WEB:         ${{ vars.ANALYST_WEB || '1' }}
-          ANALYST_TEXT_WORKER: ${{ inputs.text_worker || vars.ANALYST_TEXT_WORKER || 'gemini' }}
+          ANALYST_TEXT_WORKER: ${{ inputs.text_worker || vars.ANALYST_TEXT_WORKER || 'agnes' }}
           OPENROUTER_API_KEY:  ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODELS:   ${{ vars.OPENROUTER_MODELS || 'nvidia/nemotron-3-super-120b-a12b:free,openrouter/free' }}
         run: python3 auto_analyst.py --targets "${{ matrix.target }}"

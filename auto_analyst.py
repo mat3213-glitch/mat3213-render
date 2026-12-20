@@ -6,8 +6,8 @@ auto_analyst.py — автономный анализ-тест репо/сайт
 ноль нагрузки на бук). Для каждой цели:
   1. fetch        — git clone (репо) / GH API (org) / curl (сайт) в /tmp
   2. collect      — README, дерево файлов, манифесты, лицензия, метаданные (звёзды/коммиты)
-  3. Stage A      — mimo оценивает каждый критерий рубрики 0-10 + риски + план препарации;
-                    Python считает взвешенный скор ДЕТЕРМИНИРОВАННО (mimo судит, код считает)
+  3. Stage A      — текстовый воркер (Agnes agnes-3.0-flash) оценивает каждый критерий рубрики 0-10 + риски + план препарации;
+                    Python считает взвешенный скор ДЕТЕРМИНИРОВАННО (LLM судит, код считает)
   4. routing      — hard-reject → skip; инстр.скор>=порог → smoke-test; concept>=порог → концепт-заметка
   5. Stage B      — smoke-test в песочнице (детект экосистемы → install → smoke), best-effort
   6. outputs      — verified_tools/<slug>/README.md + report.json на ЯД (НЕ теряется)
@@ -47,7 +47,11 @@ except Exception:
 
 import text_openrouter
 
-HERE = Path(__file__).resolve().parent
+try:
+    HERE = Path(__file__).resolve().parent
+except OSError:
+    # Windows-маунты (Y:) могут не поддерживать os.path.realpath — берём путь как есть
+    HERE = Path(os.path.abspath(__file__)).parent
 RUBRIC_PATH = HERE / "analyst_rubric.yaml"
 LEDGER_PATH = HERE / "repo_scout_ledger.json"
 
@@ -81,8 +85,8 @@ YD_TOOLS = f"{YD}/verified_tools"
 YD_BOARD = f"{YD}/verified_tools/ADOPTION_BOARD.md"
 YD_SCOUT = f"{YD}/repo_scout"   # находки repo_scout (если есть)
 
-WORKDIR = Path("/tmp/analyst")
-OUTDIR = Path("/tmp/analyst_out")
+WORKDIR = Path(tempfile.gettempdir()) / "analyst"
+OUTDIR = Path(tempfile.gettempdir()) / "analyst_out"
 
 TG_WORKER = os.environ.get("CLOUDFLARE_WORKER", "")
 TG_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
@@ -467,33 +471,95 @@ def exaone_generate(prompt: str, timeout: int = 420, strict: bool = False) -> st
     raise RuntimeError(f"exaone не ответил: {last[:200]}")
 
 
-def text_generate(prompt: str, timeout: int = 420) -> str:
-    """Единая точка генерации текста. ANALYST_TEXT_WORKER: gemini | openrouter (default) | auto. kimi исключён.
+# ── Agnes AI Hub (OpenAI-compat, flash-тир $0) — основной мозг анализатора ──────────
+AGNES_BASE = os.environ.get("AGNES_BASE_URL", "https://apihub.agnes-ai.com/v1").rstrip("/")
+AGNES_MODEL = os.environ.get("AGNES_MODEL", "agnes-3.0-flash")
+AGNES_MAX_TOKENS = int(os.environ.get("AGNES_MAX_TOKENS", "4096"))
 
-    Gemini — `GEMINI_API_KEY/_2/_3` + ротация при лимите. OpenRouter — `text_openrouter` free-chain.
-    'auto' = gemini -> openrouter. Падение текстового воркера = fail-closed (см. вызывающий).
+
+def agnes_generate(prompt: str, timeout: int = 420, strict: bool = False) -> str:
+    """Agnes AI Hub (`/chat/completions`, ключ `AGNES_API_KEY`). Единственный воркер
+    анализатора по умолчанию — без фолбэков. strict просит json_object и добавляет
+    требование «только JSON»; если шлюз не принимает response_format (400/422) —
+    повтор без него. Ретраит 429/5xx."""
+    key = os.environ.get("AGNES_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("AGNES_API_KEY не задан")
+    content = prompt + ("\n\nВАЖНО: ответь ТОЛЬКО одним JSON-объектом, без текста до/после."
+                        if strict else "")
+    body = {"model": AGNES_MODEL, "messages": [{"role": "user", "content": content}],
+            "max_tokens": AGNES_MAX_TOKENS, "temperature": 0.2}
+    if strict:
+        body["response_format"] = {"type": "json_object"}
+    last = ""
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(
+                AGNES_BASE + "/chat/completions", data=json.dumps(body).encode(),
+                headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                j = json.loads(r.read())
+            ch = (j.get("choices") or [{}])[0]
+            return ((ch.get("message") or {}).get("content") or "").strip()
+        except urllib.error.HTTPError as e:
+            code = e.code
+            txt = e.read().decode("utf-8", "replace")[:300]
+            last = f"{code}: {txt}"
+            if code in (400, 422) and "response_format" in body:
+                body.pop("response_format", None)  # формат не поддержан — повтор без него
+                continue
+            if code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(3 * (attempt + 1)); continue
+            raise RuntimeError(f"agnes HTTP {code}: {txt[:200]}")
+        except Exception as e:
+            last = str(e)
+            if attempt < 3:
+                time.sleep(2 * (attempt + 1)); continue
+            raise RuntimeError(f"agnes err: {last[:200]}")
+    raise RuntimeError(f"agnes не ответил: {last[:200]}")
+
+
+WORKER_ORDER = {
+    "agnes": ["agnes"],
+    "gemini": ["gemini"],
+    "openrouter": ["openrouter"],
+    "auto": ["gemini", "openrouter"],
+    "qwen4": ["qwen4"],
+    "qwen4auto": ["qwen4", "gemini", "openrouter"],
+    "exaone": ["exaone"],
+    "exaoneauto": ["exaone", "gemini", "openrouter"],
+}
+
+
+def text_generate(prompt: str, timeout: int = 420, strict: bool = False) -> str:
+    """Единая точка генерации текста. ANALYST_TEXT_WORKER: agnes (default) | gemini |
+    openrouter | auto (gemini->openrouter) | exaone | qwen4; kimi исключён.
+
+    Agnes — основной мозг анализатора (`AGNES_API_KEY`/`AGNES_BASE_URL`/`AGNES_MODEL`),
+    строго без фолбэков. Остальные воркеры доступны только при явном выборе через env.
+    Падение текстового воркера = fail-closed (см. вызывающий).
     """
-    worker = os.environ.get("ANALYST_TEXT_WORKER", "openrouter").strip().lower() or "openrouter"
+    worker = os.environ.get("ANALYST_TEXT_WORKER", "agnes").strip().lower() or "agnes"
     if worker == "kimi":
-        log("  [text-worker] kimi исключён -> openrouter")
-        worker = "openrouter"
-    order = {"gemini": ["gemini"], "openrouter": ["openrouter"],
-             "auto": ["gemini", "openrouter"],
-             "qwen4": ["qwen4"],
-             "qwen4auto": ["qwen4", "gemini", "openrouter"],
-             "exaone": ["exaone"],
-             "exaoneauto": ["exaone", "gemini", "openrouter"]}.get(worker, [worker])
+        log("  [text-worker] kimi исключён -> agnes")
+        worker = "agnes"
+    order = WORKER_ORDER.get(worker)
+    if not order:
+        raise RuntimeError(f"неизвестный ANALYST_TEXT_WORKER: {worker} "
+                           f"(доступно: {', '.join(sorted(WORKER_ORDER))})")
     errors = []
     for name in order:
         try:
-            if name == "gemini":
-                text = gemini_generate(prompt, timeout, strict=len(order) > 1)
+            if name == "agnes":
+                text = agnes_generate(prompt, timeout, strict=strict)
+            elif name == "gemini":
+                text = gemini_generate(prompt, timeout, strict=strict or len(order) > 1)
             elif name == "exaone":
-                text = exaone_generate(prompt, timeout, strict=len(order) > 1)
+                text = exaone_generate(prompt, timeout, strict=strict or len(order) > 1)
             elif name == "qwen4":
                 text = qwen4_generate(prompt)
             else:
-                text = openrouter_generate(prompt, timeout)
+                text = openrouter_generate(prompt, timeout, strict=strict)
         except Exception as exc:
             errors.append(f"{name}: {str(exc)[:160]}")
             log(f"  [text-worker] {name} не ответил — {str(exc)[:160]}")
@@ -648,14 +714,14 @@ def analyze(ctx: dict, rubric: dict) -> dict:
     except Exception as exc:
         return {"_error": str(exc)[:500]}
     data = _extract_json(out)
-    if not data and os.environ.get("ANALYST_TEXT_WORKER", "gemini").lower() != "kimi":
-        # Второй дубль только на не-Kimi пути через openrouter: универсальная страховка
-        # от reasoning-моделей, обрезанных по max_tokens и «пустых» content.
-        log("  [analyze] JSON не распознан — строгий повтор через openrouter")
+    if not data:
+        # Второй дубль тем же воркером в strict-режиме (json_object), без OpenRouter-фолбэка:
+        # страховка от reasoning-моделей, обрезанных по max_tokens и «пустых» content.
+        log("  [analyze] JSON не распознан — строгий повтор тем же воркером")
         try:
-            out = openrouter_generate(prompt, strict=True)
+            out = text_generate(prompt, strict=True)
         except Exception as exc:
-            return {"_error": f"повтор не помог: {str(exc)[:200]}; первый ответ: {out[:200]}"}
+            return {"_error": f"повтор не помог: {str(exc)[:200]}; первый ответ: {out[:300]}"}
         data = _extract_json(out)
     if not data:
         return {"_error": f"текстовый воркер не вернул JSON: {out[:300]}"}
