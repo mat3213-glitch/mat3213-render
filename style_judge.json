@@ -6,7 +6,7 @@
       "score": 7.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "Нейтральный, приглушенный, но не мрачный, соответствует эстетике."
+      "reason": "Хорошо подходит под бренд, холодный и приглушенный, но не слишком тёмный."
     },
     {
       "name": "scout_neutral_night_muted",
@@ -14,7 +14,7 @@
       "score": 8.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "Темный, но не слишком мрачный, холодный."
+      "reason": "Очень близко к deep teal, но немного тёмнее, чем хотелось бы."
     },
     {
       "name": "scout_neutral_bright_muted",
@@ -22,15 +22,15 @@
       "score": 6.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "Слишком яркий, но холодный."
+      "reason": "Слишком яркий, но холодный, поэтому не отбраковываю."
     },
     {
       "name": "scout_neutral_night_soft",
       "keep": true,
-      "score": 7.0,
+      "score": 9.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "Нейтральный, мягкий, но не слишком мрачный."
+      "reason": "Совершенно идеальный, холодный, приглушенный и глубокий."
     },
     {
       "name": "scout_neutral_night_soft_2",
@@ -38,15 +38,15 @@
       "score": 8.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "Темный, но не слишком мрачный, холодный."
+      "reason": "Похож на предыдущий, но чуть более тёмный."
     },
     {
       "name": "scout_green_mid_soft",
-      "keep": true,
-      "score": 9.0,
-      "votes": "1/1",
-      "status": "принят",
-      "reason": "Холодный, зеленоватый, но не слишком яркий."
+      "keep": false,
+      "score": 2.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "Слишком зелёный, не подходит под бренд."
     }
   ],
   "recommend_merge": [
@@ -54,10 +54,9 @@
     "scout_neutral_night_muted",
     "scout_neutral_bright_muted",
     "scout_neutral_night_soft",
-    "scout_neutral_night_soft_2",
-    "scout_green_mid_soft"
+    "scout_neutral_night_soft_2"
   ],
   "disputed": [],
-  "_generated": "2026-12-19",
+  "_generated": "2026-12-20",
   "_judge": "gh-vision-ensemble(1/5)"
 }
