@@ -1,74 +1,11 @@
-# Repo Scout — 2026-12-19T15:23:12.785044
-Всего в шортлисте: 8
-- **lftonight/CutRoom** ⭐0 [video]
-  - https://github.com/lftonight/CutRoom
+# Repo Scout — 2026-12-20T15:34:03.595316
+Всего в шортлисте: 1
+- **stockrushdaily-jpg/stockrush-daily** ⭐0 [source]
+  - https://github.com/stockrushdaily-jpg/stockrush-daily
   - ⚠️ fallback: query-grounded
-  - 🎯 gap `organic_transitions` (priority 10): Органичные стыки поверх уже работающего FFmpeg xfade без дешёвого цифрового glitch-визуала.
-  - 🔎 evidence: query matched: ffmpeg xfade transition
+  - 🎯 gap `stock_source_adapters` (priority 7): Надёжные headless-адаптеры легального stock-видео с лицензией, retry и метаданными происхождения.
+  - 🔎 evidence: query matched: stock video api
   - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — базовые xfade и transition-router уже есть; нужен только новый органичный primitive
-  - 💡 Предоставляет набор xfade-переходов для FFmpeg без лишних цифровых глитчей. Закрывает потребность в органичных стыках видеоряда. Интеграция оправдана как дополнительный источник визуальных примитивов при высоком риске дублирования.
-  - 📄 Lightweight native Windows open-source video editor (~4.5MB) inspired by robbietilton/Editroom - Tauri v2 + Rust + FFmpeg/NVENC + 26 xfade transitions + 15 moti
-- **tengbot/ai-camera-movement-prompts-264** ⭐0 [craft]
-  - https://github.com/tengbot/ai-camera-movement-prompts-264
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: camera movement prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Интерактивная галерея промптов движений камеры с живым превью. Дает проверяемые операторские словари для облачной генерации видео. Интеграция целесообразна только для точечного заимствования новых шаблонов во избежание дублирования.
-  - 📄 Interactive MIT-licensed gallery of 264 camera movement, lighting, UI, and diagram motion prompts with live Canvas previews.
-- **arupb4531/ASCII-Motion** ⭐0 [video]
-  - https://github.com/arupb4531/ASCII-Motion
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `timeline_review` (priority 9): Компактное timeline/transcript-представление для дешёвого ревью режиссуры без передачи видео целиком в LLM.
-  - 🔎 evidence: query matched: video timeline waveform
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — WhisperX и EDL уже есть; ценен только компактный review surface
-  - 💡 Браузерная студия для конвертации видео в ASCII-арт с поддержкой таймлайна и вейвформов. Обеспечивает компактное превью режиссуры без передачи тяжелых файлов в LLM. Полезна как легкий инструмент визуального контроля на слабом железе.
-  - 📄 🎬 ASCII Motion — a real-time, browser-based video-to-ASCII art studio. 🎨 Transform footage into colorful animated text art with live split preview, pro-level co
-- **manallen/awesome-ai-camera-movement-prompts** ⭐0 [craft]
-  - https://github.com/manallen/awesome-ai-camera-movement-prompts
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: camera movement prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Подборка кинематографических таксономий движения камеры и шаблонов промптов для коротких видео. Покрывает потребность в управляемой i2v-моторике через облачные API. Интеграция оправдана ради расширения существующих словарей проекта.
-  - 📄 Curated cinematic AI camera movement taxonomy, trajectory comparison table, and reusable prompt templates for product ads and short-form AI video.
-- **FollowMarcos/kling-trend-prompt-builder** ⭐0 [craft]
-  - https://github.com/FollowMarcos/kling-trend-prompt-builder
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: camera movement prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Навык кодекса для создания промптов под Kling с таймингом кадров, камерой и освещением. Закрывает разрыв в точных схемах генерации для облачных моделей. Стоит использовать исключительно для извлечения валидных операторских формулировок.
-  - 📄 A Codex skill for writing Kling 4.5 video prompts with timed shots, camera movement, lighting, and sound.
-- **ViralioAI/ai-video-director-skill** ⭐0 [craft]
-  - https://github.com/ViralioAI/ai-video-director-skill
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: cinematography prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Навык для Claude Code, превращающий идею в раскадровку со сценарием и готовыми промптами для Veo, Kling и других генераторов. Дает структурированные схемы для облачной видеомоторики. Интеграция оправдана для ускорения сценарной подготовки.
-  - 📄 🎬 Free Claude Code skill: one-line idea → shot-by-shot AI video plan with paste-ready prompts for Veo 3.1, Kling, Seedance, Wan, Hailuo & Runway. Consistent cha
-- **sens-io/awesome-ecommerce-ai-video-prompts** ⭐0 [craft]
-  - https://github.com/sens-io/awesome-ecommerce-ai-video-prompts
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: camera movement prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Сборник сторибордов, промптов и лексикона движений камеры для популярных AI-видеогенераторов. Закрывает потребность в качественных операторских контрактах для облака. Интеграция имеет смысл для пополнения базы проверенных сценарных паттернов.
-  - 📄 30 ready-to-copy ecommerce product photo & 15s AI video storyboard prompts, camera movement lexicon & tool workflows for Kling AI, Runway, Luma, Hailuo & Vidu.
-- **salikefka-code/Danz-project-** ⭐0 [craft]
-  - https://github.com/salikefka-code/Danz-project-
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: cinematography prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Структурированный каркас для разработки историй, кинематографического промптинга и хореографии. Поставляет готовые схемы описания кадров для управляемой генерации. Интеграция оправдана точечно для улучшения операторского словаря проекта.
-  - 📄 Deskripsi GitHub:A structured creative production framework for story development, cinematic sequence prompting, cinematography, and action choreography.
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — Coverr/Pexels/Wikimedia уже работают; ценен только новый источник или provenance
+  - 💡 Этот репозиторий автоматизирует загрузку стоковых видео через официальный API Instagram. Он частично закрывает потребность в адаптерах легальных сток-видео. Интеграция не оправдана из-за высокого риска дублирования, так как уже используются рабочие источники вроде Pexels, а ценность данного решения минимальна.
+  - 📄 Stock Rush: automated Instagram stock videos via the official Instagram API
