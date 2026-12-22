@@ -3,60 +3,56 @@
     {
       "name": "scout_neutral_mid_muted",
       "keep": true,
-      "score": 7.0,
+      "score": 8.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "Хорошо подходит под бренд, холодный и приглушенный, но не слишком тёмный."
+      "reason": "близок к deep teal, неон не виден, не грязный"
     },
     {
       "name": "scout_neutral_night_muted",
-      "keep": true,
-      "score": 8.0,
-      "votes": "1/1",
-      "status": "принят",
-      "reason": "Очень близко к deep teal, но немного тёмнее, чем хотелось бы."
+      "keep": false,
+      "score": 0,
+      "votes": "0/1",
+      "status": "не виден на листе",
+      "reason": "тайл не отрисован?"
     },
     {
       "name": "scout_neutral_bright_muted",
-      "keep": true,
-      "score": 6.0,
-      "votes": "1/1",
-      "status": "принят",
-      "reason": "Слишком яркий, но холодный, поэтому не отбраковываю."
+      "keep": false,
+      "score": 0,
+      "votes": "0/1",
+      "status": "не виден на листе",
+      "reason": "тайл не отрисован?"
     },
     {
       "name": "scout_neutral_night_soft",
-      "keep": true,
-      "score": 9.0,
-      "votes": "1/1",
-      "status": "принят",
-      "reason": "Совершенно идеальный, холодный, приглушенный и глубокий."
+      "keep": false,
+      "score": 0,
+      "votes": "0/1",
+      "status": "не виден на листе",
+      "reason": "тайл не отрисован?"
     },
     {
       "name": "scout_neutral_night_soft_2",
-      "keep": true,
-      "score": 8.0,
-      "votes": "1/1",
-      "status": "принят",
-      "reason": "Похож на предыдущий, но чуть более тёмный."
+      "keep": false,
+      "score": 0,
+      "votes": "0/1",
+      "status": "не виден на листе",
+      "reason": "тайл не отрисован?"
     },
     {
       "name": "scout_green_mid_soft",
       "keep": false,
-      "score": 2.0,
+      "score": 0,
       "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Слишком зелёный, не подходит под бренд."
+      "status": "не виден на листе",
+      "reason": "тайл не отрисован?"
     }
   ],
   "recommend_merge": [
-    "scout_neutral_mid_muted",
-    "scout_neutral_night_muted",
-    "scout_neutral_bright_muted",
-    "scout_neutral_night_soft",
-    "scout_neutral_night_soft_2"
+    "scout_neutral_mid_muted"
   ],
   "disputed": [],
-  "_generated": "2026-12-20",
+  "_generated": "2026-12-22",
   "_judge": "gh-vision-ensemble(1/5)"
 }
