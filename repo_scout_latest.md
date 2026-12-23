@@ -1,74 +1,11 @@
-# Repo Scout — 2026-12-22T17:25:00.074936
-Всего в шортлисте: 8
-- **nielsnot/video-analyser** ⭐0 [video]
-  - https://github.com/nielsnot/video-analyser
+# Repo Scout — 2026-12-23T17:02:23.375471
+Всего в шортлисте: 1
+- **cbevss/claude-seamless-transitions** ⭐0 [video]
+  - https://github.com/cbevss/claude-seamless-transitions
   - ⚠️ fallback: query-grounded
-  - 🎯 gap `timeline_review` (priority 9): Компактное timeline/transcript-представление для дешёвого ревью режиссуры без передачи видео целиком в LLM.
-  - 🔎 evidence: query matched: video timeline waveform
+  - 🎯 gap `organic_transitions` (priority 10): Органичные стыки поверх уже работающего FFmpeg xfade без дешёвого цифрового glitch-визуала.
+  - 🔎 evidence: query matched: ffmpeg xfade transition
   - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — WhisperX и EDL уже есть; ценен только компактный review surface
-  - 💡 Предоставляет инструменты видеоаналитики, включая вектороскопы, гистограммы и контроль громкости. Закрывает потребность в компактном ревью режиссуры без передачи видео в LLM. Интеграция избыточна, так как базовые средства уже реализованы через WhisperX и EDL.
-  - 📄 Broadcast-style video scopes for your computer: waveform, vectorscope, histogram, CIE, false color, QC timeline, HDR HLG/PQ, 3D LUTs, EBU R128 loudness and face
-- **praveendubb23/Aarav-yadav-** ⭐1 [craft]
-  - https://github.com/praveendubb23/Aarav-yadav-
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: cinematography prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Содержит профиль опытного видеорежиссера с наработками по AI-кинематографии. Помогает закрыть пробел в проверяемых операторских словарях и prompt-схемах для облачных генераторов. Цена интеграции низкая, но полезны только уникальные формулировки, так как свои справочники уже есть.
-  - 📄 Senior Filmmaker & Video Editor | 18+ Years of Experience | AI Filmmaking | Visual Storytelling | Cinematography | AI Prompt Engineering
-- **nettisssoftware/Unluma-Stock** ⭐0 [source]
-  - https://github.com/nettisssoftware/Unluma-Stock
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `stock_source_adapters` (priority 7): Надёжные headless-адаптеры легального stock-видео с лицензией, retry и метаданными происхождения.
-  - 🔎 evidence: query matched: stock video api
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — Coverr/Pexels/Wikimedia уже работают; ценен только новый источник или provenance
-  - 💡 Реализует поиск по базе изображений и видео через API Pexels. Закрывает потребность в надежных адаптерах легального стокового видео с метаданными. Интеграция не оправдана из-за риска дублирования, так как Coverr и Pexels уже подключены.
-  - 📄 Banco de imágenes y videos con consultas a la API de Pexels. 
-- **LouiseLvt/ST2110-webviewer** ⭐0 [video]
-  - https://github.com/LouiseLvt/ST2110-webviewer
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `timeline_review` (priority 9): Компактное timeline/transcript-представление для дешёвого ревью режиссуры без передачи видео целиком в LLM.
-  - 🔎 evidence: query matched: video timeline waveform
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — WhisperX и EDL уже есть; ценен только компактный review surface
-  - 💡 Одностраничный браузерный просмотрщик потоков SMPTE ST 2110 с аудиогорбами и таймлайном. Обеспечивает компактный интерфейс для ревью видео без участия LLM. Интеграция имеет смысл только ради нового интерфейса просмотра, хотя инструменты вроде WhisperX уже закрывают задачу.
-  - 📄 Single-file HTML viewer for SMPTE ST 2110 captures. Open pcap/pcapng files to see audio waveforms (-30/-31), video frames (-20), ancillary data (-40) and PTP ti
-- **jasminepiakan/video-prompt-library** ⭐0 [craft]
-  - https://github.com/jasminepiakan/video-prompt-library
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: camera movement prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Представляет библиотеку промптов для генерации видео с фокусом на движения камеры и освещение. Закрывает потребность в операторских контрактах для облачных нейросетей. Интеграция имеет смысл только для заимствования новых текстовых шаблонов.
-  - 📄 AI video prompt library by Jasmine Piakan — hooks, beauty texture, music, travel, product, camera movement, lighting, negative prompts and a pre-generation chec
-- **usemosio/mosio** ⭐3 [video]
-  - https://github.com/usemosio/mosio
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `render_reproducibility` (priority 6): Усиление воспроизводимости CPU/GitHub Actions рендера: manifests, hashes, resumable chunks и проверяемые receipts.
-  - 🔎 evidence: query matched: deterministic video render
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — chunk cache и Video Receipt частично внедрены; нужен конкретный незакрытый guardrail
-  - 💡 Инструмент на Rust для декларативного описания видеосцен на HTML и детерминированного рендеринга MP4. Повышает воспроизводимость рендеринга на GitHub Actions за счет хэшей и чанков. Интеграция избыточна, так как кеширование и чеки уже частично внедрены.
-  - 📄 Motion for Agents: write video scenes as HTML, render deterministic MP4s
-- **allanfox210-hub/yy-fox-ai-video-prompting** ⭐0 [craft]
-  - https://github.com/allanfox210-hub/yy-fox-ai-video-prompting
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: cinematography prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Набор инструкций и промптов для кинематографичной генерации видео с правилами актерской игры и стиля. Закрывает потребность в управляемых схемах движения для облачных генераторов. Полезен исключительно для пополнения локальной базы уникальных формулировок.
-  - 📄 Cinema-grade AI Video Prompting Skill (Seedance 2.5 / Kling 3.0 / Veo 3.1) with De-AI-ifying acting rules & style guides. By YuanYing Visual (元映视觉), a Chengdu, 
-- **pawelpawlik927-arch/NoctisFrame-AI-Cinema-Studio** ⭐0 [craft]
-  - https://github.com/pawelpawlik927-arch/NoctisFrame-AI-Cinema-Studio
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `camera_prompt_contracts` (priority 8): Проверяемые операторские словари и prompt-схемы для управляемой i2v-моторики через уже доступные облачные генераторы.
-  - 🔎 evidence: query matched: cinematography prompt
-  - 🧩 integration cost: low
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; high — camera_moves.json и prompt_writer уже есть; брать только новые проверяемые формулировки
-  - 💡 Генератор кинематографических промптов для современных видеомоделей и Gemini. Поставляет схемы и словари для точного управления камерой в облачных генераторах. Интеграция дублирует существующий модуль prompt_writer, ценны только отдельные новые шаблоны.
-  - 📄 Open-source cinematic prompt generator for AI filmmakers, Google Veo and Gemini Omni.
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — базовые xfade и transition-router уже есть; нужен только новый органичный primitive
+  - 💡 Репозиторий подбирает и строит органичные переходы между кадрами вроде наплывов, световых утечек и геометрических штор через Remotion, GLSL и FFmpeg xfade. Он закрывает потребность в качественных стыках видеоряда без дешёвых цифровых глитчей. Интеграция имеет средний риск дублирования, так как базовые xfade уже есть, но оправдана ради готовых органичных визуальных примитивов.
+  - 📄 Claude Code skill for choosing and building motivated shot transitions: whip, zoom-through, shape and luma wipes, morphs and light leaks in Remotion, GL Transit
