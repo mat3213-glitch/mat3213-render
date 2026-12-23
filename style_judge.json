@@ -2,57 +2,57 @@
   "verdicts": [
     {
       "name": "scout_neutral_mid_muted",
-      "keep": true,
-      "score": 8.0,
-      "votes": "1/1",
-      "status": "принят",
-      "reason": "близок к deep teal, неон не виден, не грязный"
+      "keep": false,
+      "score": 0.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "Недостаточно холодный, чёрный слишком тёмный"
     },
     {
       "name": "scout_neutral_night_muted",
       "keep": false,
-      "score": 0,
+      "score": 0.0,
       "votes": "0/1",
-      "status": "не виден на листе",
-      "reason": "тайл не отрисован?"
+      "status": "отклонён",
+      "reason": "Недостаточно холодный, чёрный слишком тёмный"
     },
     {
       "name": "scout_neutral_bright_muted",
       "keep": false,
-      "score": 0,
+      "score": 0.0,
       "votes": "0/1",
-      "status": "не виден на листе",
-      "reason": "тайл не отрисован?"
+      "status": "отклонён",
+      "reason": "Слишком яркий и не холодный"
     },
     {
       "name": "scout_neutral_night_soft",
       "keep": false,
-      "score": 0,
+      "score": 0.0,
       "votes": "0/1",
-      "status": "не виден на листе",
-      "reason": "тайл не отрисован?"
+      "status": "отклонён",
+      "reason": "Недостаточно холодный, чёрный слишком тёмный"
     },
     {
       "name": "scout_neutral_night_soft_2",
       "keep": false,
-      "score": 0,
+      "score": 0.0,
       "votes": "0/1",
-      "status": "не виден на листе",
-      "reason": "тайл не отрисован?"
+      "status": "отклонён",
+      "reason": "Недостаточно холодный, чёрный слишком тёмный"
     },
     {
       "name": "scout_green_mid_soft",
-      "keep": false,
-      "score": 0,
-      "votes": "0/1",
-      "status": "не виден на листе",
-      "reason": "тайл не отрисован?"
+      "keep": true,
+      "score": 8.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Холодный, близок к deep teal"
     }
   ],
   "recommend_merge": [
-    "scout_neutral_mid_muted"
+    "scout_green_mid_soft"
   ],
   "disputed": [],
-  "_generated": "2026-12-22",
+  "_generated": "2026-12-23",
   "_judge": "gh-vision-ensemble(1/5)"
 }
