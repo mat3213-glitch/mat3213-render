@@ -2,57 +2,62 @@
   "verdicts": [
     {
       "name": "scout_neutral_mid_muted",
-      "keep": false,
-      "score": 0.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Недостаточно холодный, чёрный слишком тёмный"
-    },
-    {
-      "name": "scout_neutral_night_muted",
-      "keep": false,
-      "score": 0.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Недостаточно холодный, чёрный слишком тёмный"
-    },
-    {
-      "name": "scout_neutral_bright_muted",
-      "keep": false,
-      "score": 0.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Слишком яркий и не холодный"
-    },
-    {
-      "name": "scout_neutral_night_soft",
-      "keep": false,
-      "score": 0.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Недостаточно холодный, чёрный слишком тёмный"
-    },
-    {
-      "name": "scout_neutral_night_soft_2",
-      "keep": false,
-      "score": 0.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Недостаточно холодный, чёрный слишком тёмный"
-    },
-    {
-      "name": "scout_green_mid_soft",
       "keep": true,
       "score": 8.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "Холодный, близок к deep teal"
+      "reason": "Холодный, приглушенный, глубокий, но не слишком тёмный."
+    },
+    {
+      "name": "scout_neutral_night_muted",
+      "keep": true,
+      "score": 9.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Ухоженный, холодный, с глубиной."
+    },
+    {
+      "name": "scout_neutral_bright_muted",
+      "keep": true,
+      "score": 6.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Слишком светлый, но холодный."
+    },
+    {
+      "name": "scout_neutral_night_soft",
+      "keep": true,
+      "score": 7.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Холодный, мягкий, с глубиной."
+    },
+    {
+      "name": "scout_neutral_night_soft_2",
+      "keep": true,
+      "score": 8.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Ухоженный, холодный, с глубиной."
+    },
+    {
+      "name": "scout_green_mid_soft",
+      "keep": true,
+      "score": 9.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Холодный, мягкий, с глубиной, подходящий для бренда."
     }
   ],
   "recommend_merge": [
+    "scout_neutral_mid_muted",
+    "scout_neutral_night_muted",
+    "scout_neutral_bright_muted",
+    "scout_neutral_night_soft",
+    "scout_neutral_night_soft_2",
     "scout_green_mid_soft"
   ],
   "disputed": [],
-  "_generated": "2026-12-23",
+  "_generated": "2026-12-24",
   "_judge": "gh-vision-ensemble(1/5)"
 }
