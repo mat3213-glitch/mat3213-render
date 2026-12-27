@@ -1,10 +1,11 @@
-# Repo Scout — 2026-12-26T16:02:25.133896
+# Repo Scout — 2026-12-27T16:48:55.212379
 Всего в шортлисте: 1
-- **WarriorHanamy/video-studio** ⭐0 [video]
-  - https://github.com/WarriorHanamy/video-studio
-  - 🎯 gap `timeline_review` (priority 9): Компактное timeline/transcript-представление для дешёвого ревью режиссуры без передачи видео целиком в LLM.
-  - 🔎 evidence: waveform timeline
+- **B1lli/anime-sakuga-restore** ⭐0 [vision]
+  - https://github.com/B1lli/anime-sakuga-restore
+  - ⚠️ fallback: query-grounded
+  - 🎯 gap `motion_continuity_qc` (priority 9): Детерминированный CPU-QC фризов, дубликатов кадров, оптических разрывов и непрерывности движения.
+  - 🔎 evidence: query matched: freeze detection video
   - 🧩 integration cost: medium
-  - ♻ duplicate-risk: medium — WhisperX и EDL уже есть; ценен только компактный review surface
-  - 💡 Этот репозиторий предоставляет компактное timeline-представление и генерацию вейвформов на Rust для быстрого локального анализа структуры видео. Он закрывает нехватку лёгкого интерфейса для ревью режиссуры без выгрузки тяжёлых видеофайлов в облачные LLM. Интеграция оправдана, так как даёт уникальную поверхность ревью при среднем риске дублирования с имеющимися инструментами.
-  - 📄 Pure Rust single-binary Agentic FFmpeg Video Studio: filmstrip/waveform timeline, spatial box anchoring, multimodal input, T3 Code/Codex surgical editing & A/B 
+  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — scene-count QC существует, но не проверяет органичность моторики
+  - 💡 Репозиторий предназначен для AI-восстановления аниме-видео с детекцией фризов и контролем качества движения. Он закрывает пробел детерминированного CPU-QC для проверки непрерывности кадров и оптических разрывов. Интеграция избыточна и не оправдана из-за высокого риска дублирования функций и отсутствия прямых доказательств в описании.
+  - 📄 AI anime video restoration & sakuga cleanup skill: deconfounded soft-focus detection, zero-flicker Tier-0.5 SR, surgical motion-blur & anatomy redraw, LAB color
