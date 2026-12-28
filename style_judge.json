@@ -2,58 +2,59 @@
   "verdicts": [
     {
       "name": "scout_neutral_mid_muted",
-      "keep": true,
-      "score": 5.0,
-      "votes": "1/1",
-      "status": "принят",
-      "reason": "Кадр тусклый и чёрно-белый, не соответствует холодному teal и не имеет дымки."
+      "keep": false,
+      "score": 0.0,
+      "votes": "0/1",
+      "status": "отклонён",
+      "reason": "Отсутствует глубина, холодный teal не выражен"
     },
     {
       "name": "scout_neutral_night_muted",
       "keep": true,
-      "score": 8.0,
+      "score": 6.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "Кадр холодный и с дымкой, соответствует cold teal."
+      "reason": "Холодный teal, но свет не очень глубокий"
     },
     {
       "name": "scout_neutral_bright_muted",
       "keep": false,
-      "score": 4.0,
+      "score": 0.0,
       "votes": "0/1",
       "status": "отклонён",
-      "reason": "Кадр тусклый и чёрно-белый, не соответствует холодному teal и не имеет дымки."
+      "reason": "Слишком яркий свет, не глубокий teal"
     },
     {
       "name": "scout_neutral_night_soft",
-      "keep": false,
-      "score": 3.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Тайл тусклый и чёрно-белый, не соответствует холодному teal и не имеет дымки."
+      "keep": true,
+      "score": 8.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Холодный teal, глубокий свет"
     },
     {
       "name": "scout_neutral_night_soft_2",
-      "keep": false,
-      "score": 3.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Тайл тусклый и чёрно-белый, не соответствует холодному teal и не имеет дымки."
+      "keep": true,
+      "score": 8.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "Холодный teal, глубокий свет"
     },
     {
       "name": "scout_green_mid_soft",
       "keep": false,
-      "score": 4.0,
+      "score": 0.0,
       "votes": "0/1",
       "status": "отклонён",
-      "reason": "Тайл тусклый и чёрно-белый, не соответствует холодному teal и не имеет дымки."
+      "reason": "Слишком зеленый, не холодный teal"
     }
   ],
   "recommend_merge": [
-    "scout_neutral_mid_muted",
-    "scout_neutral_night_muted"
+    "scout_neutral_night_muted",
+    "scout_neutral_night_soft",
+    "scout_neutral_night_soft_2"
   ],
   "disputed": [],
-  "_generated": "2026-12-27",
+  "_generated": "2026-12-28",
   "_judge": "gh-vision-ensemble(1/5)"
 }
