@@ -1,11 +1,10 @@
-# Repo Scout — 2026-12-27T16:48:55.212379
+# Repo Scout — 2026-12-28T20:39:20.910192
 Всего в шортлисте: 1
-- **B1lli/anime-sakuga-restore** ⭐0 [vision]
-  - https://github.com/B1lli/anime-sakuga-restore
-  - ⚠️ fallback: query-grounded
-  - 🎯 gap `motion_continuity_qc` (priority 9): Детерминированный CPU-QC фризов, дубликатов кадров, оптических разрывов и непрерывности движения.
-  - 🔎 evidence: query matched: freeze detection video
-  - 🧩 integration cost: medium
-  - ♻ duplicate-risk: high — fallback candidate; metadata did not contain exact evidence terms; medium — scene-count QC существует, но не проверяет органичность моторики
-  - 💡 Репозиторий предназначен для AI-восстановления аниме-видео с детекцией фризов и контролем качества движения. Он закрывает пробел детерминированного CPU-QC для проверки непрерывности кадров и оптических разрывов. Интеграция избыточна и не оправдана из-за высокого риска дублирования функций и отсутствия прямых доказательств в описании.
-  - 📄 AI anime video restoration & sakuga cleanup skill: deconfounded soft-focus detection, zero-flicker Tier-0.5 SR, surgical motion-blur & anatomy redraw, LAB color
+- **balnaimi/Parebyte** ⭐0 [video]
+  - https://github.com/balnaimi/Parebyte
+  - 🎯 gap `timeline_review` (priority 9): Компактное timeline/transcript-представление для дешёвого ревью режиссуры без передачи видео целиком в LLM.
+  - 🔎 evidence: waveform timeline
+  - 🧩 integration cost: high
+  - ♻ duplicate-risk: medium — WhisperX и EDL уже есть; ценен только компактный review surface
+  - 💡 Предоставляет локальный интерфейс с таймлайном и аудиоволной для точного просмотра и нарезки клипов. Закрывает потребность в компактном review surface для оценки режиссуры без отправки тяжелого видео в LLM. Интеграция неоправданно сложна для слабого железа, так как это десктопное приложение под Linux с высоким риском дублирования уже имеющихся инструментов.
+  - 📄 A local, offline lossless audio and video cutter for Linux desktop with a waveform timeline and deep zoom, precise preview controls, undo/redo, session restore,
