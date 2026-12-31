@@ -6,39 +6,39 @@
       "score": 0.0,
       "votes": "0/1",
       "status": "отклонён",
-      "reason": "Отсутствует глубина, холодный teal не выражен"
+      "reason": "не наш фирменный цвет"
     },
     {
       "name": "scout_neutral_night_muted",
       "keep": true,
-      "score": 6.0,
+      "score": 8.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "Холодный teal, но свет не очень глубокий"
+      "reason": "deep teal"
     },
     {
       "name": "scout_neutral_bright_muted",
-      "keep": false,
-      "score": 0.0,
-      "votes": "0/1",
-      "status": "отклонён",
-      "reason": "Слишком яркий свет, не глубокий teal"
+      "keep": true,
+      "score": 8.0,
+      "votes": "1/1",
+      "status": "принят",
+      "reason": "deep teal"
     },
     {
       "name": "scout_neutral_night_soft",
       "keep": true,
-      "score": 8.0,
+      "score": 7.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "Холодный teal, глубокий свет"
+      "reason": "близок к deep teal"
     },
     {
       "name": "scout_neutral_night_soft_2",
       "keep": true,
-      "score": 8.0,
+      "score": 7.0,
       "votes": "1/1",
       "status": "принят",
-      "reason": "Холодный teal, глубокий свет"
+      "reason": "близок к deep teal"
     },
     {
       "name": "scout_green_mid_soft",
@@ -46,15 +46,16 @@
       "score": 0.0,
       "votes": "0/1",
       "status": "отклонён",
-      "reason": "Слишком зеленый, не холодный teal"
+      "reason": "не наш фирменный цвет"
     }
   ],
   "recommend_merge": [
     "scout_neutral_night_muted",
+    "scout_neutral_bright_muted",
     "scout_neutral_night_soft",
     "scout_neutral_night_soft_2"
   ],
   "disputed": [],
-  "_generated": "2026-12-28",
+  "_generated": "2026-12-31",
   "_judge": "gh-vision-ensemble(1/5)"
 }
